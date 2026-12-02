@@ -7,16 +7,23 @@
  * - DELETE: Delete thread or reply with persistent tombstone tracking
  */
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://rhxyoroqqpapzufekidn.supabase.co'
-const SERVICE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  'sb_secret_yMYd5uNVyF6aok7yorDhkg_blKjikGd'
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || ''
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
 
-const supabaseAdmin = createClient(SUPABASE_URL, SERVICE_KEY, {
-  auth: { persistSession: false },
-})
+let cachedAdmin: SupabaseClient<any> | null = null
+
+function getSupabaseAdmin(): SupabaseClient<any> {
+  if (cachedAdmin) return cachedAdmin
+  if (!SUPABASE_URL || !SERVICE_KEY) {
+    throw new Error('Supabase server environment variables are not configured.')
+  }
+  cachedAdmin = createClient(SUPABASE_URL, SERVICE_KEY, {
+    auth: { persistSession: false },
+  })
+  return cachedAdmin
+}
 
 const INITIAL_SEED_THREADS = [
   {
@@ -81,7 +88,12 @@ const INITIAL_SEED_THREADS = [
   },
 ]
 
-async function getAdminUserId(): Promise<string> {
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+const asValidUuid = (val: unknown): string | null =>
+  typeof val === 'string' && UUID_REGEX.test(val) ? val : null
+
+async function getAdminUserId(): Promise<string | null> {
+  const supabaseAdmin = getSupabaseAdmin()
   const { data } = await supabaseAdmin
     .from('profiles')
     .select('id')
@@ -93,11 +105,12 @@ async function getAdminUserId(): Promise<string> {
     .from('profiles')
     .select('id')
     .limit(1)
-  return anyUser && anyUser[0]?.id ? anyUser[0].id : 'ea7f0a40-6f53-4f38-a9fc-fc6c5964de5f'
+  return anyUser && anyUser[0]?.id ? anyUser[0].id : null
 }
 
 async function getDeletedIds(): Promise<string[]> {
   try {
+    const supabaseAdmin = getSupabaseAdmin()
     const { data } = await supabaseAdmin.from('deleted_forum_threads').select('thread_id')
     if (data && data.length > 0) {
       return data.map((d: any) => String(d.thread_id))
@@ -105,6 +118,7 @@ async function getDeletedIds(): Promise<string[]> {
   } catch {}
 
   try {
+    const supabaseAdmin = getSupabaseAdmin()
     const { data } = await supabaseAdmin
       .from('profiles')
       .select('bio')
@@ -120,6 +134,7 @@ async function getDeletedIds(): Promise<string[]> {
 
 async function saveDeletedId(id: string | number): Promise<void> {
   const idStr = String(id)
+  const supabaseAdmin = getSupabaseAdmin()
   try {
     await supabaseAdmin
       .from('deleted_forum_threads')
@@ -156,6 +171,14 @@ export default async function handler(req: any, res: any) {
     return res.status(200).end()
   }
 
+  if (!SUPABASE_URL || !SERVICE_KEY) {
+    return res.status(500).json({
+      success: false,
+      error: 'Supabase server environment variables (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY) are not configured.',
+    })
+  }
+
+  const supabaseAdmin = getSupabaseAdmin()
   const method = req.method
   const action = req.query.action || (req.body && req.body.action)
 
@@ -342,7 +365,7 @@ export default async function handler(req: any, res: any) {
     // 3b. Add Reply
     if (action === 'reply') {
       const { threadId, content, authorId } = body
-      const effectiveAuthorId = authorId || (await getAdminUserId())
+      const effectiveAuthorId = asValidUuid(authorId) || (await getAdminUserId())
 
       const { data: reply, error } = await supabaseAdmin
         .from('forum_replies')
@@ -382,16 +405,17 @@ export default async function handler(req: any, res: any) {
     // 3c. Vote
     if (action === 'vote') {
       const { threadId, userId, direction } = body
-      if (direction === 'up' && userId) {
+      const validUserId = asValidUuid(userId)
+      if (direction === 'up' && validUserId) {
         await supabaseAdmin
           .from('forum_upvotes')
-          .insert({ thread_id: threadId, user_id: userId })
-      } else if (userId) {
+          .insert({ thread_id: threadId, user_id: validUserId })
+      } else if (validUserId) {
         await supabaseAdmin
           .from('forum_upvotes')
           .delete()
           .eq('thread_id', threadId)
-          .eq('user_id', userId)
+          .eq('user_id', validUserId)
       }
       return res.status(200).json({ success: true })
     }
@@ -402,7 +426,7 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ success: false, error: 'Title and content are required' })
     }
 
-    let effectiveAuthorId = authorId
+    let effectiveAuthorId = asValidUuid(authorId)
     if (!effectiveAuthorId) {
       effectiveAuthorId = await getAdminUserId()
     }
@@ -430,10 +454,11 @@ export default async function handler(req: any, res: any) {
     }
 
     // The response reports one upvote from the author, so record it or it is gone on the next fetch
-    if (authorId) {
+    const validAuthorId = asValidUuid(authorId)
+    if (validAuthorId) {
       await supabaseAdmin
         .from('forum_upvotes')
-        .insert({ thread_id: newRow.id, user_id: authorId })
+        .insert({ thread_id: newRow.id, user_id: validAuthorId })
     }
 
     const a = newRow.author || {}
