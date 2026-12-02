@@ -3765,15 +3765,17 @@ export default function PracticeTest() {
     const isSpeaking = selectedTest.type === 'Speaking'
     const isFullTest = selectedTest.type === 'Full Test'
     return (
-      <main className="mx-auto max-w-5xl px-6 py-10">
-        <button onClick={() => goToStage('select')} className="mb-6 font-mono text-xs uppercase tracking-wide text-graphite-mid hover:text-accent">← Back to test centre</button>
-        <div className="grid gap-6 md:grid-cols-3">
-          <section className="border border-divider bg-surface p-6 md:col-span-2">
-            <div className="label-tag">Before you begin</div>
-            <h1 className="mt-2 font-plex text-2xl font-bold text-ink">{selectedTest.title}</h1>
-            <p className="mt-3 text-sm leading-6 text-graphite-mid">This mock follows the timing and question structure of the computer-delivered IELTS {isFullTest ? 'Academic' : selectedTest.type} test{selectedTest.part ? ` (Part ${selectedTest.part})` : ''}.</p>
+      <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:py-12">
+        <button onClick={() => goToStage('select')} className="mb-6 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-graphite-mid transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric">
+          <span aria-hidden="true">←</span> Back to practice centre
+        </button>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <section className="border border-divider bg-surface p-6">
+            <div className="label-tag">Test instructions</div>
+            <h1 className="mt-2 max-w-3xl font-plex text-2xl font-bold tracking-tight text-ink sm:text-3xl">{selectedTest.title}</h1>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-graphite-mid">A timed, computer-delivered IELTS {isFullTest ? 'Academic' : selectedTest.type} practice{selectedTest.part ? ` for Part ${selectedTest.part}` : ''}. Take a moment to review the format before starting.</p>
             <div className="my-6 h-px bg-divider" />
-            <h2 className="font-plex text-base font-semibold text-ink">Test instructions</h2>
+            <h2 className="font-plex text-base font-semibold text-ink">Before you start</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-graphite">
               <li className="flex gap-3">
                 <span className="font-mono text-accent">01</span>
@@ -3933,23 +3935,20 @@ export default function PracticeTest() {
                 </div>
               </div>
             )}
-            <label className="mt-7 flex items-start gap-3 border border-divider bg-surface-2 p-4 text-sm text-graphite">
-              <input type="checkbox" defaultChecked className="mt-1 accent-electric" />
-              <span>I understand the instructions and am ready to begin under timed conditions.</span>
-            </label>
           </section>
-          <aside className="theme-fixed border border-divider bg-navy p-6 text-white">
-            <div className="font-mono text-xs uppercase tracking-widest text-electric-light">Test summary</div>
-            <dl className="mt-6 space-y-5">
+          <aside className="h-fit border border-divider border-t-2 border-t-electric bg-surface p-6 lg:sticky lg:top-24">
+            <div className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Test summary</div>
+            <h2 className="mt-2 font-plex text-lg font-bold text-ink">{selectedTest.type}</h2>
+            <dl className="mt-5 space-y-4">
               {[['Module', selectedTest.module], ['Questions', String(selectedTest.questions)], ['Time limit', `${selectedTest.duration} minutes`], ['Format', 'Computer-delivered']].map(([term, detail]) => (
-                <div key={term} className="border-b border-navy-light pb-4">
-                  <dt className="font-mono text-xs uppercase tracking-wide text-graphite-light">{term}</dt>
-                  <dd className="mt-1 font-plex text-sm font-semibold">{detail}</dd>
+                <div key={term} className="flex items-start justify-between gap-4 border-b border-divider pb-3 last:border-0">
+                  <dt className="text-sm text-graphite-mid">{term}</dt>
+                  <dd className="text-right text-sm font-semibold text-ink">{detail}</dd>
                 </div>
               ))}
             </dl>
-            <button onClick={beginTest} className="mt-6 w-full rounded-card bg-electric px-5 py-3 font-plex text-sm font-semibold text-white hover:bg-electric-light">Start timed test</button>
-            <p className="mt-3 text-center font-mono text-xs text-graphite-light">Timer starts immediately</p>
+            <button onClick={beginTest} className="mt-5 min-h-11 w-full rounded-sm bg-electric px-5 py-3 font-plex text-sm font-semibold text-white transition-colors hover:bg-electric-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric">Start timed test</button>
+            <p className="mt-3 text-center text-xs text-graphite-light">Your timer starts as soon as you begin.</p>
           </aside>
         </div>
       </main>
