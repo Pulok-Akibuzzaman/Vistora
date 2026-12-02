@@ -94,7 +94,7 @@ export default function WritingEval() {
           taskType: `Task ${task}`
         },
         comment: feedback.summary,
-        source: 'AI'
+        source: feedback.source || 'AI'
       })
       setSaved(true)
     } catch {

@@ -188,6 +188,7 @@ export interface DashboardStats {
 }
 
 export interface WritingEvaluationResult {
+  source?: 'AI' | 'Automatic'
   band: number
   ta: number
   cc: number
@@ -1278,7 +1279,7 @@ export async function evaluateEssayApi(task: '1' | '2', prompt: string, essay: s
       signal: AbortSignal.timeout(2500),
     })
     if (res.ok) {
-      return await res.json()
+      return { ...await res.json(), source: 'AI' }
     }
   } catch {
     // Backend offline / Vercel static hosting
@@ -1288,7 +1289,7 @@ export async function evaluateEssayApi(task: '1' | '2', prompt: string, essay: s
   try {
     const aiResult = await evaluateWritingWithPuku(task, prompt, essay)
     if (aiResult && aiResult.band) {
-      return aiResult
+      return { ...aiResult, source: 'AI' }
     }
   } catch (err: any) {
     console.warn('[Puku AI Writing] Direct call failed:', err?.message || err)
@@ -1312,6 +1313,7 @@ export async function evaluateEssayApi(task: '1' | '2', prompt: string, essay: s
   }
 
   return {
+    source: 'Automatic',
     band: baseBand,
     ta: baseBand,
     cc: baseBand,
@@ -1322,7 +1324,7 @@ export async function evaluateEssayApi(task: '1' | '2', prompt: string, essay: s
     paragraphCount,
     academicWordCount: detectedAcademicWords.length * 3,
     detectedAcademicWords,
-    summary: `Your essay achieved an estimated Band ${baseBand.toFixed(1)}. Well-structured response containing ${wordCount} words across ${paragraphCount} paragraphs evaluated by Puku AI engine.`,
+    summary: `Your essay received a provisional Band ${baseBand.toFixed(1)} estimate. The response contains ${wordCount} words across ${paragraphCount} paragraphs.`,
     grammar: [],
     vocab: [
       { word: 'good', level: 'B1', suggestion: 'advantageous / beneficial', note: 'academic register' },
@@ -1333,7 +1335,7 @@ export async function evaluateEssayApi(task: '1' | '2', prompt: string, essay: s
       'Increase the density of academic transition markers (e.g., "Nevertheless", "Consequently")',
       'Ensure a balanced conclusion that synthesizes key arguments without introducing new claims'
     ],
-    aiEngine: 'Puku AI Academic Examiner',
+    aiEngine: 'Automatic writing estimate',
     criteriaFeedback: {
       ta: `Task addressed with clear position and ${wordCount} words (minimum requirement: ${minWords}).`,
       cc: `Clear division of ideas into ${paragraphCount} paragraphs with sequential progression.`,

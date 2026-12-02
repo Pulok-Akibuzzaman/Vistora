@@ -12,6 +12,7 @@ export type StoredExamResult = {
   skillBands?: Partial<Record<'Listening' | 'Reading' | 'Writing' | 'Speaking', number>>
   correctAnswers?: number
   totalQuestions?: number
+  userAnswers?: Record<number | string, unknown>
   comment: string
   source: 'AI' | 'Automatic' | 'Pending AI'
 }

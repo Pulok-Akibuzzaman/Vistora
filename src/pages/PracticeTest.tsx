@@ -12,7 +12,7 @@ import { LISTENING_ANSWERS, LISTENING_PARTS_1 } from '../data/listeningTest1'
 import { LISTENING_ANSWERS_2, LISTENING_PARTS_2 } from '../data/listeningTest2'
 import FullTestResult from '../components/FullTestResult'
 import { saveExamResult } from '../lib/results'
-import { checkBackendHealth, getStreamUrl, getSharepointAudioUrl, fetchResults, evaluateSpeakingApi, type BackendHealth, type SpeakingEvaluationResult } from '../lib/api'
+import { checkBackendHealth, getStreamUrl, getSharepointAudioUrl, fetchResults, evaluateEssayApi, evaluateSpeakingApi, type BackendHealth, type SpeakingEvaluationResult, type WritingEvaluationResult } from '../lib/api'
 import { useAuth } from '../lib/authContext'
 import { countCorrect, listeningPairs, markAnswers, readingPairs } from '../lib/scoring'
 import { themeText, ThemeToggle } from '../lib/theme'
@@ -1345,6 +1345,35 @@ type WritingExamProps = {
   onFinish: () => void
 }
 
+function writingPromptFor(task: 1 | 2, testNumber: number) {
+  if (task === 1) {
+    const taskPrompt = testNumber === 20
+      ? 'The tables give information about the population of New York City and its districts in 1800, 1900 and 2000.'
+      : testNumber === 4
+        ? 'The data shows the average monthly change in the prices of copper, nickel and zinc during 2014.'
+        : testNumber === 3
+          ? 'The diagram shows the floor plan of a public library 20 years ago and how it looks now.'
+          : testNumber === 2
+            ? 'The chart shows the number of households in the US by their annual income in 2007, 2011 and 2015.'
+            : 'The graph gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.'
+    const dataDescription = testNumber === 20
+      ? 'New York City total population: 79,216 (1800), 3,437,202 (1900), 8,009,185 (2000). Manhattan: 60,515 (76%), 1,850,093 (54%), 1,538,096 (19%). The other four districts combined: 18,701 (24%), 1,587,109 (46%), 6,471,089 (81%).'
+      : testNumber === 4
+        ? 'Monthly copper/nickel/zinc changes from January to December (%): Jan 2/6/1; Feb 1.5/-1/0; Mar -0.5/-3/0.5; Apr -1/-3/-0.5; May 0/-2/-1; Jun -1/-1/-2; Jul 1/2/-1; Aug 1.5/-1.5/0.5; Sep 2/1/1.5; Oct 2.5/-0.5/2; Nov 1.5/1/1; Dec 1/1/0.5.'
+        : testNumber === 3
+          ? "Twenty years ago the library had CDs, videos and games; children's books; adult fiction and non-fiction; tables and chairs; a reading room; and an enquiry desk. Today it has a lecture room, children's fiction and storytelling area, adult fiction seating, reference books, a computer room, a cafe, an information desk and self-service machines."
+          : testNumber === 2
+            ? 'Households (millions) in 2007/2011/2015: income under $25,000: 25/29/28; $25,000–$49,999: 27/30/29; $50,000–$74,999: 21/21/21; $75,000–$99,999: 14/14/15; $100,000 or more: 29/28/33.'
+            : 'Jobs (millions) in 1960/1980/2000/2020: manufacturing 15/17/15/13; retail 5/8/13/17; agriculture 5/4/3/2; healthcare 2.5/5/10/17.'
+    return `${taskPrompt} Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Data shown: ${dataDescription}`
+  }
+
+  const topic = testNumber === 2
+    ? 'Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion.'
+    : 'The best way to provide enough homes in large cities is to build tall apartment blocks. To what extent do you agree or disagree with this statement?'
+  return `${topic} Give reasons for your answer and include any relevant examples from your own knowledge or experience.`
+}
+
 function WritingChart() {
   const series = [
     { name: 'Manufacturing', values: [15, 17, 15, 13], dash: '', marker: 'circle' },
@@ -2466,6 +2495,10 @@ export default function PracticeTest() {
   const [fullCompleted, setFullCompleted] = useState<FullTestModule[]>([])
   const [fullAttempt, setFullAttempt] = useState<FullTestAttempt>(emptyFullAttempt)
   const savedResultKey = useRef('')
+  const writingEvaluationKey = useRef('')
+  const [writingEvaluations, setWritingEvaluations] = useState<Partial<Record<1 | 2, WritingEvaluationResult>>>({})
+  const [writingEvaluationLoading, setWritingEvaluationLoading] = useState(false)
+  const [writingEvaluationError, setWritingEvaluationError] = useState('')
   const [resultFilter, setResultFilter] = useState<'all' | 'incorrect' | 'correct'>('all')
   const [speakingData, setSpeakingData] = useState<{
     recordings: Record<number, string>
@@ -2553,6 +2586,7 @@ export default function PracticeTest() {
   }, [stage])
 
   const goToStage = (nextStage: 'select' | 'instructions' | 'test' | 'result') => {
+    if (nextStage !== 'result') writingEvaluationKey.current = ''
     if (nextStage !== stage) {
       window.history.pushState({ ...(window.history.state || {}), vistoraStage: nextStage }, '')
       setStage(nextStage)
@@ -2663,7 +2697,7 @@ export default function PracticeTest() {
   }
 
   useEffect(() => {
-    if (stage !== 'result' || selectedTest.type === 'Full Test' || selectedTest.type === 'Speaking') return
+    if (stage !== 'result' || selectedTest.type === 'Full Test' || selectedTest.type === 'Speaking' || selectedTest.type === 'Writing') return
     const resultKey = `${selectedTest.id}-${timeLeft}`
     if (savedResultKey.current === resultKey) return
     savedResultKey.current = resultKey
@@ -2678,9 +2712,7 @@ export default function PracticeTest() {
         : null
     const comment = selectedTest.type === 'Listening'
       ? 'Review incorrect answers by section and practise predicting the required answer type before listening.'
-      : selectedTest.type === 'Reading'
-        ? 'Review passage evidence for missed questions and track which question types cause the most difficulty.'
-        : 'Writing response saved. Paste it into the AI Writing page for criterion-level feedback and a band estimate.'
+      : 'Review passage evidence for missed questions and track which question types cause the most difficulty.'
 
     // The listening audio source can switch the test, so record the one that was actually taken
     const takenTestNumber = selectedTest.type === 'Listening' ? selectedTestNum : selectedTest.testNumber
@@ -2703,12 +2735,103 @@ export default function PracticeTest() {
       totalQuestions: isObjective ? selectedTest.questions : undefined,
       userAnswers: answers,
       comment,
-      source: (isObjective ? 'Automatic' : 'Pending AI') as any,
+      source: 'Automatic' as const,
     }
 
     // saveExamResult caches locally and syncs to Supabase, so it must only be called once per attempt
     saveExamResult(resultRecord as any, user?.email)
   }, [listeningScore, readingScore, selectedTest, selectedTestNum, selectedBook, stage, timeLeft, user, answers])
+
+  useEffect(() => {
+    if (stage !== 'result' || selectedTest.type !== 'Writing') return
+
+    const resultKey = `${selectedTest.id}-${timeLeft}`
+    if (writingEvaluationKey.current === resultKey) return
+    writingEvaluationKey.current = resultKey
+    setWritingEvaluations({})
+    setWritingEvaluationError('')
+    setWritingEvaluationLoading(true)
+
+    const taskNumbers: (1 | 2)[] = selectedTest.part === 1 || selectedTest.part === 2
+      ? [selectedTest.part]
+      : [1, 2]
+
+    const evaluateAndSave = async () => {
+      const evaluated: Partial<Record<1 | 2, WritingEvaluationResult>> = {}
+      const evaluationFailures: Partial<Record<1 | 2, string>> = {}
+      try {
+        await Promise.all(taskNumbers.map(async taskNumber => {
+          const essay = answers[taskNumber]?.trim() || ''
+          const wordCount = essay ? essay.split(/\s+/).filter(Boolean).length : 0
+          if (wordCount < 20) return
+          try {
+            evaluated[taskNumber] = await evaluateEssayApi(
+              taskNumber === 1 ? '1' : '2',
+              writingPromptFor(taskNumber, selectedTest.testNumber || 1),
+              essay,
+            )
+          } catch (error) {
+            evaluationFailures[taskNumber] = error instanceof Error ? error.message : 'Evaluation failed.'
+          }
+        }))
+
+        if (writingEvaluationKey.current !== resultKey) return
+        setWritingEvaluations(evaluated)
+        const failureMessages = Object.values(evaluationFailures).filter(Boolean)
+        if (failureMessages.length) setWritingEvaluationError(failureMessages.join(' '))
+
+        const complete = taskNumbers.every(taskNumber => evaluated[taskNumber] !== undefined)
+        const overallBand = complete
+          ? taskNumbers.length === 1
+            ? evaluated[taskNumbers[0]]!.band
+            : Math.round(((evaluated[1]!.band + 2 * evaluated[2]!.band) / 3) * 2) / 2
+          : null
+        const source = complete
+          ? taskNumbers.every(taskNumber => evaluated[taskNumber]?.source === 'AI') ? 'AI' : 'Automatic'
+          : 'Pending AI'
+        const feedback = taskNumbers.map(taskNumber => {
+          const evaluation = evaluated[taskNumber]
+          return evaluation
+            ? `Task ${taskNumber} Band ${evaluation.band.toFixed(1)}: ${evaluation.summary}`
+            : evaluationFailures[taskNumber]
+              ? `Task ${taskNumber} evaluation failed: ${evaluationFailures[taskNumber]}`
+              : `Task ${taskNumber} was not evaluated because it contained fewer than 20 words.`
+        }).join('\n')
+
+        saveExamResult({
+          id: `writing-${selectedTest.id}-${Date.now()}`,
+          userId: user?.id || '',
+          userName: user?.name || 'Student',
+          userEmail: user?.email || '',
+          testTitle: selectedTest.title,
+          testType: 'Writing',
+          testNumber: selectedTest.testNumber,
+          part: selectedTest.part,
+          completedAt: new Date().toISOString(),
+          overallBand,
+          skillBands: overallBand === null ? {} : { Writing: overallBand },
+          userAnswers: {
+            responses: answers,
+            evaluations: evaluated,
+            wordCounts: Object.fromEntries(taskNumbers.map(taskNumber => [
+              taskNumber,
+              answers[taskNumber]?.trim().split(/\s+/).filter(Boolean).length || 0,
+            ])),
+          },
+          comment: feedback,
+          source,
+        }, user?.email)
+      } catch (error) {
+        if (writingEvaluationKey.current === resultKey) {
+          setWritingEvaluationError(error instanceof Error ? error.message : 'Writing evaluation failed. Please try again.')
+        }
+      } finally {
+        if (writingEvaluationKey.current === resultKey) setWritingEvaluationLoading(false)
+      }
+    }
+
+    void evaluateAndSave()
+  }, [answers, selectedTest, stage, timeLeft, user])
 
   const handleFinishSpeaking = async (data: {
     recordings: Record<number, string>
@@ -2816,6 +2939,10 @@ export default function PracticeTest() {
       setSoundTestPlaying(false)
     }
     savedResultKey.current = ''
+    writingEvaluationKey.current = ''
+    setWritingEvaluations({})
+    setWritingEvaluationError('')
+    setWritingEvaluationLoading(false)
     setAnswers({})
     const activeReadingPassages = selectedTest.testNumber === 192 ? READING_PASSAGES_192 : selectedTest.testNumber === 19 ? READING_PASSAGES_19 : selectedTest.testNumber === 22 ? READING_PASSAGES_21_T2 : selectedTest.testNumber === 21 ? READING_PASSAGES_21 : selectedTest.testNumber === 4 ? READING_PASSAGES_4 : selectedTest.testNumber === 3 ? READING_PASSAGES_3 : selectedTest.testNumber === 2 ? READING_PASSAGES_2 : READING_PASSAGES
     const partStart = selectedTest.part
@@ -3156,29 +3283,120 @@ export default function PracticeTest() {
       )
     }
     if (selectedTest.type === 'Writing') {
-      const taskNumbers = selectedTest.part ? [selectedTest.part] : [1, 2]
+      const taskNumbers: (1 | 2)[] = selectedTest.part === 1 || selectedTest.part === 2
+        ? [selectedTest.part]
+        : [1, 2]
+      const allTasksEvaluated = taskNumbers.every(taskNumber => writingEvaluations[taskNumber] !== undefined)
+      const writingBand = allTasksEvaluated
+        ? taskNumbers.length === 1
+          ? writingEvaluations[taskNumbers[0]]!.band
+          : Math.round(((writingEvaluations[1]!.band + 2 * writingEvaluations[2]!.band) / 3) * 2) / 2
+        : null
       return (
         <main className="mx-auto max-w-4xl px-6 py-12">
           <section className="corner-mark border border-divider bg-surface p-8">
             <div className="label-tag mb-3">{selectedTest.title}</div>
-            <h1 className="font-plex text-3xl font-bold text-ink">Writing test submitted</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-graphite-mid">Your responses have been saved. Writing requires assessment against Task Achievement, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy.</p>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h1 className="font-plex text-3xl font-bold text-ink">Writing test evaluation</h1>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-graphite-mid">
+                  {writingEvaluationLoading
+                    ? 'Your responses are being assessed across the IELTS Writing criteria.'
+                    : 'Review your estimated band and feedback for each submitted task.'}
+                </p>
+              </div>
+              {writingBand !== null && (
+                <div className="border-l-4 border-electric pl-5">
+                  <div className="font-mono text-xs uppercase tracking-widest text-graphite-light">Estimated Writing band</div>
+                  <div className="font-mono text-5xl font-bold text-accent">{writingBand.toFixed(1)}</div>
+                </div>
+              )}
+            </div>
+            {writingEvaluationLoading && (
+              <div className="mt-6 flex items-center gap-3 border border-divider bg-surface-2 p-4 text-sm text-graphite-mid">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-electric-dim border-t-electric" />
+                Evaluating your writing responses…
+              </div>
+            )}
+            {writingEvaluationError && (
+              <div role="alert" className="mt-6 border border-warning-soft bg-warning-soft/30 p-4 text-sm text-caution">
+                We couldn’t complete the writing evaluation: {writingEvaluationError}
+              </div>
+            )}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {taskNumbers.map(taskNumber => {
                 const words = answers[taskNumber]?.trim() ? answers[taskNumber].trim().split(/\s+/).length : 0
                 const target = taskNumber === 1 ? 150 : 250
+                const evaluation = writingEvaluations[taskNumber]
                 return (
-                  <div key={taskNumber} className="border border-divider bg-surface-2 p-4">
-                    <div className="font-mono text-xs uppercase tracking-wide text-graphite-light">Task {taskNumber}</div>
+                  <article key={taskNumber} className="border border-divider bg-surface-2 p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="font-mono text-xs uppercase tracking-wide text-graphite-light">Task {taskNumber}</div>
+                      {evaluation && <div className="font-mono text-xl font-bold text-accent-2">Band {evaluation.band.toFixed(1)}</div>}
+                    </div>
                     <div className={`mt-1 font-mono text-xl font-semibold ${words >= target ? 'text-positive' : 'text-caution'}`}>{words} words</div>
                     <div className="mt-1 text-xs text-graphite-mid">Minimum: {target} words</div>
-                  </div>
+                    {evaluation ? (
+                      <>
+                        <p className="mt-4 text-sm leading-6 text-graphite">{evaluation.summary}</p>
+                        <div className="mt-4 grid grid-cols-2 gap-2">
+                          {[
+                            ['Task Achievement / Response', evaluation.ta],
+                            ['Coherence & Cohesion', evaluation.cc],
+                            ['Lexical Resource', evaluation.lr],
+                            ['Grammar', evaluation.gra],
+                          ].map(([label, score]) => (
+                            <div key={label} className="border border-divider bg-surface p-3">
+                              <div className="font-mono text-[10px] uppercase leading-4 text-graphite-light">{label}</div>
+                              <div className="mt-1 font-mono text-lg font-bold text-accent-2">{Number(score).toFixed(1)}</div>
+                            </div>
+                          ))}
+                        </div>
+                        {evaluation.improvements.length > 0 && (
+                          <div className="mt-4">
+                            <div className="font-mono text-xs uppercase tracking-wide text-caution">Areas to improve</div>
+                            <ul className="mt-2 space-y-1 text-sm leading-5 text-graphite">
+                              {evaluation.improvements.map(item => <li key={item}>— {item}</li>)}
+                            </ul>
+                          </div>
+                        )}
+                        {evaluation.criteriaFeedback && (
+                          <div className="mt-4 space-y-2 border-t border-divider pt-3">
+                            {[
+                              ['Task Achievement / Response', evaluation.criteriaFeedback.ta],
+                              ['Coherence & Cohesion', evaluation.criteriaFeedback.cc],
+                              ['Lexical Resource', evaluation.criteriaFeedback.lr],
+                              ['Grammar', evaluation.criteriaFeedback.gra],
+                            ].filter((item): item is [string, string] => Boolean(item[1])).map(([label, feedback]) => (
+                              <p key={label} className="text-xs leading-5 text-graphite">
+                                <span className="font-semibold text-ink">{label}:</span> {feedback}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : !writingEvaluationLoading && (
+                      <p className="mt-4 text-sm leading-5 text-caution">
+                        {writingEvaluationError
+                          ? 'No score is available for this task.'
+                          : 'At least 20 words are required for an evaluation.'}
+                      </p>
+                    )}
+                    {evaluation?.source === 'Automatic' && (
+                      <p className="mt-3 text-xs text-caution">Provisional automatic estimate; AI evaluation was unavailable.</p>
+                    )}
+                  </article>
                 )
               })}
             </div>
-            <div className="mt-8 flex gap-3">
-              <button onClick={resetTest} className="rounded-card bg-electric px-6 py-3 font-plex text-sm font-semibold text-white">Return to test centre</button>
-              <button onClick={() => goToStage('instructions')} className="rounded-card border border-divider px-6 py-3 font-plex text-sm font-semibold text-ink">Retake test</button>
+            {!writingEvaluationLoading && !writingEvaluationError && writingBand === null && (
+              <p className="mt-4 text-sm text-caution">A combined band is shown when every task in this test has enough text to evaluate.</p>
+            )}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <NavLink to="/dashboard" className="rounded-card bg-electric px-6 py-3 font-plex text-sm font-semibold text-white">View Dashboard</NavLink>
+              <NavLink to="/results" className="rounded-card border border-divider bg-surface px-6 py-3 font-plex text-sm font-semibold text-ink">View Results</NavLink>
+              <button onClick={resetTest} className="rounded-card border border-divider bg-surface px-6 py-3 font-plex text-sm font-semibold text-ink">Return to test centre</button>
+              <button onClick={() => goToStage('instructions')} className="rounded-card border border-divider bg-surface px-6 py-3 font-plex text-sm font-semibold text-ink">Retake test</button>
             </div>
           </section>
         </main>
