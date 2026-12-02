@@ -488,8 +488,8 @@ function ListeningExam({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 rounded-full border border-amber-500/30 bg-[#0F172A] px-3 py-1.5 shadow-[0_0_15px_rgba(245,158,11,0.12)] sm:px-4">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+          <div className="flex items-center gap-2 rounded-md border border-slate-700 bg-[#0F172A] px-3 py-1.5 sm:px-4">
+            <span className="h-2 w-2 rounded-full bg-amber-400" />
             <span className="hidden text-[10px] font-semibold uppercase text-slate-400 sm:inline">Remaining</span>
             <span className="font-mono text-sm font-bold tabular-nums text-amber-300">{formatTime(timeLeft)}</span>
           </div>
@@ -508,12 +508,12 @@ function ListeningExam({
 
       <div className="listening-exam-workspace flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
         <aside className="flex max-h-[42vh] w-full shrink-0 flex-col gap-3 overflow-y-auto border-b border-slate-800 bg-[#0B1220] p-3 md:max-h-none md:w-72 md:border-b-0 md:border-r md:p-4 xl:w-80">
-          <section className="space-y-3 rounded-xl border border-slate-800 bg-[#111A2E] p-3.5" aria-label="Audio playback">
+          <section className="space-y-3 rounded-lg border border-slate-800 bg-[#111A2E] p-3.5" aria-label="Audio playback">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                <span className={`h-2 w-2 rounded-full ${audioPlaying ? 'animate-pulse bg-rose-400' : 'bg-slate-500'}`} />Audio Playback
+                <span className={`h-2 w-2 rounded-full ${audioPlaying ? 'bg-rose-400' : 'bg-slate-500'}`} />Audio Playback
               </span>
-              <button type="button" onClick={cycleSpeed} className="rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:text-white" title="Playback speed">{playbackSpeed}x</button>
+              <button type="button" onClick={cycleSpeed} className="rounded-sm border border-slate-700 bg-slate-800 px-2 py-1 font-mono text-[10px] text-slate-300 transition-colors hover:border-slate-600 hover:text-white" title="Playback speed">{playbackSpeed}x</button>
             </div>
             <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400">
               <span className="truncate" title={effectiveAudioTitle}>{effectiveAudioTitle}</span>
@@ -535,18 +535,18 @@ function ListeningExam({
             <input type="range" min={0} max={duration || 100} step={0.5} value={currentTime} onChange={handleSliderChange} aria-label="Audio timeline" className="listening-audio-range w-full" />
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <button type="button" onClick={() => seekBy(-5)} aria-label="Rewind 5 seconds" title="Rewind 5 seconds" className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700 hover:text-white">−5</button>
-                <button type="button" onClick={togglePlayPause} aria-label={audioPlaying ? 'Pause audio' : 'Play audio'} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF334B] text-sm text-white shadow-md shadow-rose-900/50 transition hover:scale-105 hover:bg-rose-600">
+                <button type="button" onClick={() => seekBy(-5)} aria-label="Rewind 5 seconds" title="Rewind 5 seconds" className="flex h-8 items-center justify-center rounded-sm border border-slate-700 px-2 text-xs text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800 hover:text-white">−5</button>
+                <button type="button" onClick={togglePlayPause} aria-label={audioPlaying ? 'Pause audio' : 'Play audio'} className="flex h-9 w-9 items-center justify-center rounded-md bg-rose-600 text-sm text-white transition-colors hover:bg-rose-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400">
                   <Icon name={audioPlaying ? 'pause' : 'play'} fill={audioPlaying ? 'none' : 'currentColor'} />
                 </button>
-                <button type="button" onClick={() => seekBy(5)} aria-label="Forward 5 seconds" title="Forward 5 seconds" className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700 hover:text-white">+5</button>
+                <button type="button" onClick={() => seekBy(5)} aria-label="Forward 5 seconds" title="Forward 5 seconds" className="flex h-8 items-center justify-center rounded-sm border border-slate-700 px-2 text-xs text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800 hover:text-white">+5</button>
               </div>
               <div className="flex items-center gap-1.5">
                 <button type="button" onClick={toggleMute} aria-label={isMuted ? 'Unmute' : 'Mute'} className="text-xs text-slate-400 hover:text-white">{isMuted || volume === 0 ? 'Muted' : 'Vol'}</button>
                 <input type="range" min={0} max={1} step={0.05} value={isMuted ? 0 : volume} onChange={handleVolumeChange} aria-label="Volume slider" className="listening-audio-range w-12" />
               </div>
             </div>
-            <label className="block cursor-pointer rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 text-center text-[10px] text-slate-300 transition hover:border-slate-600 hover:text-white">
+            <label className="block cursor-pointer rounded-sm border border-slate-700 px-2.5 py-2 text-center text-[10px] text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800/60 hover:text-white">
               {isCustomUpload ? 'Replace audio file' : 'Use a different audio file'}
               <input className="sr-only" type="file" accept="audio/*" onChange={event => onAudioFile(event.target.files?.[0])} />
             </label>
@@ -600,7 +600,7 @@ function ListeningExam({
               </div>
             )}
           </section>
-          <div className="rounded-xl border border-slate-800 bg-[#111A2E] p-3 shadow-sm">
+          <div className="rounded-lg border border-slate-800 bg-[#111A2E] p-3">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400">Current Section</span>
               <span className="rounded border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-300">Part {currentPart}</span>
@@ -609,15 +609,15 @@ function ListeningExam({
             <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{partTitle}</p>
           </div>
 
-          <div className="space-y-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-amber-400">
+          <div className="space-y-2 rounded-lg border border-slate-800 bg-[#111A2E] p-3">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-rose-400">
               <span aria-hidden="true">!</span><span>Instructions</span>
             </div>
             <p className="text-xs font-medium leading-relaxed text-slate-200">{partInstruction}</p>
-            <p className="rounded border border-amber-500/20 bg-amber-500/5 px-2 py-1.5 text-[10px] leading-relaxed text-amber-300/90">Listen carefully and review your answers before ending the test.</p>
+            <p className="border-t border-slate-800 pt-2 text-[10px] leading-relaxed text-slate-400">Listen carefully and review your answers before ending the test.</p>
           </div>
 
-          <section className="space-y-3 rounded-xl border border-slate-800 bg-[#111A2E] p-3.5" aria-label="Question matrix">
+          <section className="space-y-3 rounded-lg border border-slate-800 bg-[#111A2E] p-3.5" aria-label="Question matrix">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Question Matrix</h3>
               <span className="font-mono text-[10px] font-semibold text-emerald-400">{partAnswered} of 10 done</span>
@@ -634,7 +634,7 @@ function ListeningExam({
                     onClick={() => jumpToQuestion(id)}
                     aria-label={`Go to question ${id}${isAnswered ? ', answered' : ''}${isFlagged ? ', flagged for review' : ''}`}
                     aria-current={isActive ? 'step' : undefined}
-                    className={`relative flex h-9 flex-col items-center justify-center rounded-lg border font-mono text-xs transition ${isActive ? 'border-rose-400 bg-rose-500 font-bold text-white shadow-md shadow-rose-900/40 ring-2 ring-rose-400/50' : isAnswered ? 'border-emerald-500/40 bg-emerald-500/15 font-bold text-emerald-300 hover:bg-emerald-500/25' : 'border-slate-800 bg-[#0A101C] text-slate-400 hover:border-slate-600 hover:text-white'}`}
+                    className={`relative flex h-9 flex-col items-center justify-center rounded-md border font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400 ${isActive ? 'border-rose-400 bg-rose-500/15 font-bold text-rose-200' : isAnswered ? 'border-emerald-500/40 bg-emerald-500/15 font-bold text-emerald-300 hover:bg-emerald-500/25' : 'border-slate-800 bg-[#0A101C] text-slate-400 hover:border-slate-600 hover:text-white'}`}
                   >
                     <span>{id}</span>
                     {isAnswered && !isActive && <span className="-mt-1 text-[8px] text-emerald-400">✓</span>}
@@ -650,7 +650,7 @@ function ListeningExam({
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-800/80 bg-[#111A2E]/70 p-3" aria-label="Part navigation">
+          <section className="rounded-lg border border-slate-800 bg-[#111A2E] p-3" aria-label="Part navigation">
             <h3 className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Listening Parts</h3>
             <div className="grid grid-cols-4 gap-1.5 md:grid-cols-2 xl:grid-cols-4">
               {(part ? [part] : [1, 2, 3, 4]).map(partNumber => {
@@ -666,7 +666,7 @@ function ListeningExam({
             </div>
           </section>
 
-          <button type="button" onClick={() => setReviewFlags(flags => flags.includes(currentQ) ? flags.filter(id => id !== currentQ) : [...flags, currentQ])} aria-pressed={reviewFlags.includes(currentQ)} className={`flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition ${reviewFlags.includes(currentQ) ? 'border-amber-400/60 bg-amber-500/20 text-amber-200' : 'border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'}`}>
+          <button type="button" onClick={() => setReviewFlags(flags => flags.includes(currentQ) ? flags.filter(id => id !== currentQ) : [...flags, currentQ])} aria-pressed={reviewFlags.includes(currentQ)} className={`flex min-h-9 w-full items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400 ${reviewFlags.includes(currentQ) ? 'border-amber-400/60 bg-amber-500/20 text-amber-200' : 'border-slate-700 text-slate-300 hover:border-amber-500/50 hover:text-amber-300'}`}>
             <span aria-hidden="true">⚑</span>{reviewFlags.includes(currentQ) ? `Remove review flag from Q${currentQ}` : `Flag Q${currentQ} for review`}
           </button>
         </aside>
@@ -684,7 +684,7 @@ function ListeningExam({
             </div>
 
             {selectedTestNumber === 2 ? (
-              <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+              <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                 <div className="flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
                   <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">
                     {LISTENING_PARTS_2[currentPart - 1]?.title}
@@ -697,9 +697,9 @@ function ListeningExam({
                       ? [answers[pair[0]]?.toUpperCase(), answers[pair[1]]?.toUpperCase()].filter(Boolean)
                       : []
                     return (
-                      <div key={q.id} id={`listening-question-${q.id}`} className={`rounded-xl border p-4 transition ${currentQ === q.id ? 'border-rose-500/80 bg-[#111C30] shadow-[0_0_15px_rgba(225,29,72,0.12)]' : 'border-slate-800/70 bg-[#090E17]/80'}`}>
+                      <div key={q.id} id={`listening-question-${q.id}`} className={`rounded-lg border p-4 transition-colors ${currentQ === q.id ? 'border-rose-500/80 bg-[#111C30]' : 'border-slate-800/70 bg-[#090E17]/80'}`}>
                         <div className="mb-2 text-sm font-semibold text-slate-100">{q.id}. {q.prompt}</div>
-                        {q.instruction && <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-amber-400/80">{q.instruction}</div>}
+                        {q.instruction && <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-rose-300">{q.instruction}</div>}
                         {pair && (
                           <div className="mb-3 flex items-center gap-2 text-xs text-rose-300">
                             <span className="font-mono text-[10px] uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 rounded">
@@ -748,7 +748,7 @@ function ListeningExam({
                                     }
                                   }}
                                   className={`rounded-lg border px-3 py-2 text-left text-xs transition ${isSelected
-                                    ? 'border-rose-500/80 bg-rose-500/20 text-rose-200 shadow-sm font-semibold'
+                                    ?                                     'border-rose-500/80 bg-rose-500/15 text-rose-100 font-semibold'
                                     : 'border-slate-700 bg-[#111A2E] text-slate-300 hover:border-slate-500 hover:bg-[#16233d]'
                                     }`}
                                 >
@@ -770,7 +770,7 @@ function ListeningExam({
             ) : (
               <>
                 {currentPart === 1 && (
-                  <section className="space-y-5 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                  <section className="space-y-5 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                     <div className="border-b border-slate-800/80 pb-3">
                       <div className="flex items-center gap-2.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
@@ -779,7 +779,7 @@ function ListeningExam({
                       <p className="mt-1 text-xs text-slate-400">Complete the notes below. Write <strong className="text-slate-200">ONE WORD AND/OR A NUMBER</strong> for each answer.</p>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-[#090E17]/60 p-4 space-y-4">
+                    <div className="rounded-lg border border-slate-800 bg-[#090E17]/60 p-4 space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs border-b border-slate-800/80 pb-3 text-slate-300">
                         <div><span className="text-slate-500 font-medium">Name:</span> <strong className="text-white ml-2">Sadie Jones</strong></div>
                         <div><span className="text-slate-500 font-medium">Year of birth:</span> <strong className="text-white ml-2">1991</strong></div>
@@ -788,17 +788,17 @@ function ListeningExam({
                       <ul className="space-y-3">{PART_1_PROMPTS.slice(0, 1).map(completionRow)}</ul>
 
                       <div className="pt-2">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2">Travelling by bus</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Travelling by bus</h3>
                         <ul className="space-y-3">{PART_1_PROMPTS.slice(1, 7).map(completionRow)}</ul>
                       </div>
 
                       <div className="pt-2">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Travelling by car</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Travelling by car</h3>
                         <ul className="space-y-3">{PART_1_PROMPTS.slice(7, 8).map(completionRow)}</ul>
                       </div>
 
                       <div className="pt-2">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Travelling by bicycle</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Travelling by bicycle</h3>
                         <ul className="space-y-3">{PART_1_PROMPTS.slice(8, 10).map(completionRow)}</ul>
                       </div>
                     </div>
@@ -807,7 +807,7 @@ function ListeningExam({
 
                 {currentPart === 2 && (
                   <>
-                    <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                    <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                       <div className="flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
                         <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                         <div>
@@ -817,7 +817,7 @@ function ListeningExam({
                       </div>
                       <div className="space-y-4">
                         {PART_2_MULTIPLE_CHOICE.map(question => (
-                          <fieldset key={question.id} id={`listening-question-${question.id}`} className={`rounded-xl border p-3.5 transition ${currentQ === question.id ? 'border-rose-500/80 bg-[#111C30] shadow-[0_0_15px_rgba(225,29,72,0.12)]' : 'border-slate-800/70 bg-[#090E17]/80'}`}>
+                          <fieldset key={question.id} id={`listening-question-${question.id}`} className={`rounded-lg border p-3.5 transition-colors ${currentQ === question.id ? 'border-rose-500/80 bg-[#111C30]' : 'border-slate-800/70 bg-[#090E17]/80'}`}>
                             <legend className="px-1 text-sm font-semibold text-slate-100">{question.id}. {question.text}</legend>
                             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
                               {question.options.map((option, index) => {
@@ -840,7 +840,7 @@ function ListeningExam({
                       </div>
                     </section>
 
-                    <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                    <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                       <div className="border-b border-slate-800/80 pb-3">
                         <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Questions 14 and 15</h2>
                         <p className="mt-1 text-xs text-slate-400">{PART_2_PAIRED.instruction}</p>
@@ -871,13 +871,13 @@ function ListeningExam({
                       </div>
                     </section>
 
-                    <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                    <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                       <div className="border-b border-slate-800/80 pb-3">
-                        <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400">Questions 16–20 · Matching</h2>
+                        <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Questions 16–20 · Matching</h2>
                         <p className="mt-1 text-xs text-slate-400">What does the speaker suggest would be helpful for each of the following areas of voluntary work?</p>
                         <p className="mt-1 text-xs text-slate-400">Choose <strong className="text-slate-200">FIVE</strong> answers from the box and write the correct letter, <strong className="text-slate-200">A–G</strong>, next to Questions 16–20.</p>
                       </div>
-                      <div className="rounded-xl border border-slate-800 bg-[#090E17]/80 p-3.5">
+                      <div className="rounded-lg border border-slate-800 bg-[#090E17]/80 p-3.5">
                         <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2">Helpful things volunteers might offer</div>
                         <div className="grid gap-1.5 text-xs text-slate-300 sm:grid-cols-2">
                           {PART_2_MATCHING_BOX.map((item, index) => (
@@ -890,7 +890,7 @@ function ListeningExam({
                           <div
                             key={question.id}
                             id={`listening-question-${question.id}`}
-                            className={`flex flex-wrap items-center gap-3 rounded-xl border p-3 transition ${currentQ === question.id ? 'border-rose-500/80 bg-[#111C30]' : 'border-slate-800/70 bg-[#090E17]/80'}`}
+                            className={`flex flex-wrap items-center gap-3 rounded-lg border p-3 transition-colors ${currentQ === question.id ? 'border-rose-500/80 bg-[#111C30]' : 'border-slate-800/70 bg-[#090E17]/80'}`}
                           >
                             <span className={`flex h-6 w-6 items-center justify-center rounded-md border font-mono text-xs font-bold ${answers[question.id] ? 'border-emerald-500/30 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 bg-[#162238] text-slate-400'}`}>{question.id}</span>
                             <span className="min-w-40 flex-1 text-sm text-slate-200">{question.text}</span>
@@ -916,7 +916,7 @@ function ListeningExam({
 
                 {currentPart === 3 && (
                   <>
-                    <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                    <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                       <div className="flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
                         <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                         <div>
@@ -929,7 +929,7 @@ function ListeningExam({
                           <fieldset
                             key={question.id}
                             id={`listening-question-${question.id}`}
-                            className={`rounded-xl border p-3.5 transition ${currentQ === question.id ? 'border-rose-500/80 bg-[#111C30] shadow-[0_0_15px_rgba(225,29,72,0.12)]' : 'border-slate-800/70 bg-[#090E17]/80'}`}
+                            className={`rounded-lg border p-3.5 transition-colors ${currentQ === question.id ? 'border-rose-500/80 bg-[#111C30]' : 'border-slate-800/70 bg-[#090E17]/80'}`}
                           >
                             <legend className="px-1 text-sm font-semibold text-slate-100">{question.id}. {question.text}</legend>
                             <div className="mt-2.5 grid gap-2">
@@ -954,7 +954,7 @@ function ListeningExam({
                     </section>
 
                     {PART_3_PAIRS.map(pair => (
-                      <section key={pair.ids[0]} className="space-y-4 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                      <section key={pair.ids[0]} className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                         <div className="border-b border-slate-800/80 pb-3">
                           <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">{pair.title}</h2>
                           <p className="mt-1 text-xs text-slate-400">{pair.instruction}</p>
@@ -975,7 +975,7 @@ function ListeningExam({
                                     setAnswer(target, letter)
                                   }
                                 }}
-                                className={`rounded-lg border px-3 py-2.5 text-left text-sm transition ${selectedId ? 'border-rose-500/70 bg-rose-500/15 text-rose-100' : 'border-slate-800 bg-[#090E17]/80 text-slate-300 hover:border-slate-600'}`}
+                                className={`rounded-md border px-3 py-2.5 text-left text-sm transition-colors ${selectedId ? 'border-rose-500/70 bg-rose-500/15 text-rose-100' : 'border-slate-800 bg-[#090E17]/80 text-slate-300 hover:border-slate-600'}`}
                               >
                                 <span className="mr-3 font-mono font-bold text-rose-400">{letter}</span>
                                 {option}
@@ -989,16 +989,16 @@ function ListeningExam({
                 )}
 
                 {currentPart === 4 && (
-                  <section className="space-y-5 rounded-2xl border border-slate-800/90 bg-[#0F172A] p-4 shadow-xl sm:p-6">
+                  <section className="space-y-5 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                     <div className="border-b border-slate-800/80 pb-3">
                       <div className="flex items-center gap-2.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                        <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">Elephant translocation</h2>
+                        <h2 className="text-sm font-extrabold uppercase tracking-wider text-rose-400">Elephant translocation</h2>
                       </div>
                       <p className="mt-1 text-xs text-slate-400">Complete the notes below. Write <strong className="text-slate-200">ONE WORD ONLY</strong> for each answer.</p>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-[#090E17]/60 p-4 space-y-4">
+                    <div className="rounded-lg border border-slate-800 bg-[#090E17]/60 p-4 space-y-4">
                       <div className="border-b border-slate-800/80 pb-3">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2">Reasons for overpopulation at Majete National Park</h3>
                         <ul className="list-disc list-inside space-y-1 text-xs text-slate-300">
@@ -1008,13 +1008,13 @@ function ListeningExam({
                       </div>
 
                       <div className="border-b border-slate-800/80 pb-3">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Problems caused by elephant overpopulation</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Problems caused by elephant overpopulation</h3>
                         <p className="text-xs text-slate-300 mb-2">• greater competition, causing hunger for elephants</p>
                         <ul className="space-y-3">{PART_4_PROMPTS.slice(0, 1).map(completionRow)}</ul>
                       </div>
 
                       <div className="border-b border-slate-800/80 pb-3">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2">The translocation process</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">The translocation process</h3>
                         <ul className="space-y-3">{PART_4_PROMPTS.slice(1, 3).map(completionRow)}</ul>
                         <p className="text-xs text-slate-300 my-2">• elephants were immobilised with tranquilisers</p>
                         <ul className="space-y-3">{PART_4_PROMPTS.slice(3, 7).map(completionRow)}</ul>
@@ -1023,7 +1023,7 @@ function ListeningExam({
                       </div>
 
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Advantages of translocation at Nkhotakota Wildlife Park</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Advantages of translocation at Nkhotakota Wildlife Park</h3>
                         <ul className="space-y-3">{PART_4_PROMPTS.slice(7, 10).map(completionRow)}</ul>
                         <p className="text-xs text-slate-300 mt-2">• an example of conservation that other parks can follow</p>
                       </div>
