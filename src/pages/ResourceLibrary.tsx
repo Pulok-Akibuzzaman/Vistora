@@ -163,7 +163,7 @@ export default function ResourceLibrary() {
         <div className="flex items-center gap-2">
           <div className="bg-electric-dim border border-[#FCA5A5] px-4 py-2 text-center" style={{ borderRadius: 3 }}>
             <div className="mono text-base font-bold text-accent">{resources.length}+</div>
-            <div className="mono text-[9px] text-[#EF4444] tracking-widest">RESOURCES</div>
+            <div className="mono text-[12px] text-[#EF4444] tracking-widest">RESOURCES</div>
           </div>
           <button
             type="button"
@@ -177,7 +177,7 @@ export default function ResourceLibrary() {
             title="Click to view bookmarked resources"
           >
             <div className={`mono text-base font-bold ${cat === 'Bookmarked' ? 'text-white' : 'text-accent-2'}`}>{saved.size}</div>
-            <div className={`mono text-[9px] tracking-widest ${cat === 'Bookmarked' ? 'text-white' : 'text-accent-2'}`}>BOOKMARKED</div>
+            <div className={`mono text-[12px] tracking-widest ${cat === 'Bookmarked' ? 'text-white' : 'text-accent-2'}`}>BOOKMARKED</div>
           </button>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function ResourceLibrary() {
           href={OFFICIAL_EXTERNAL_LINKS.CAMBRIDGE_PREP}
           target="_blank"
           rel="noopener noreferrer"
-          className="mono text-[10px] bg-emerald-600 text-white px-3 py-1 rounded font-semibold hover:bg-emerald-700 transition-colors whitespace-nowrap self-end md:self-auto"
+          className="mono text-[12px] bg-emerald-600 text-white px-3 py-1 rounded font-semibold hover:bg-emerald-700 transition-colors whitespace-nowrap self-end md:self-auto"
         >
           Cambridge Assessment <Icon name="external" />
         </a>
@@ -234,7 +234,7 @@ export default function ResourceLibrary() {
           <button
             key={c}
             onClick={() => setCat(c)}
-            className={`mono text-[10px] px-3 py-1.5 border tracking-widest transition-all ${
+            className={`mono text-[12px] px-3 py-1.5 border tracking-widest transition-all ${
               cat === c
                 ? 'bg-navy border-line-ink text-white'
                 : 'border-divider text-muted bg-surface hover:border-line-strong hover:text-graphite'
@@ -244,7 +244,7 @@ export default function ResourceLibrary() {
             {c.toUpperCase()}
           </button>
         ))}
-        <span className="ml-auto mono text-[10px] text-subtle self-center">{filtered.length} resources shown</span>
+        <span className="ml-auto mono text-[12px] text-subtle self-center">{filtered.length} resources shown</span>
       </div>
 
       {/* Resource grid */}
@@ -260,7 +260,7 @@ export default function ResourceLibrary() {
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span
-                    className="mono text-[9px] font-medium px-2 py-0.5"
+                    className="mono text-[12px] font-medium px-2 py-0.5"
                     style={{
                       borderRadius: 2,
                       color: themeText(TYPE_TEXT[r.type] || '#374151'),
@@ -269,7 +269,7 @@ export default function ResourceLibrary() {
                   >
                     {r.type.toUpperCase()}
                   </span>
-                  <span className="mono text-[9px] text-subtle">{r.category}</span>
+                  <span className="mono text-[12px] text-subtle">{r.category}</span>
                 </div>
                 <button
                   type="button"
@@ -287,12 +287,12 @@ export default function ResourceLibrary() {
                 {r.title}
               </h3>
               <p
-                className="text-[11px] text-muted leading-relaxed mb-3"
+                className="text-[12px] text-muted leading-relaxed mb-3"
               >
                 {r.desc}
               </p>
 
-              <div className="flex items-center gap-3 text-[10px] text-subtle">
+              <div className="flex items-center gap-3 text-[12px] text-subtle">
                 <span className="mono">{r.pages}p</span>
                 <span>·</span>
                 <span className="mono">{r.difficulty}</span>
@@ -303,7 +303,7 @@ export default function ResourceLibrary() {
             </div>
 
             <div className="border-t border-divider-soft px-5 py-3 flex items-center justify-between bg-surface-2/50 gap-2">
-              <span className="mono text-[9px] text-subtle border border-divider px-2 py-0.5 rounded bg-surface truncate max-w-[120px]">
+              <span className="mono text-[12px] text-subtle border border-divider px-2 py-0.5 rounded bg-surface truncate max-w-[120px]">
                 {r.tag}
               </span>
 
@@ -313,7 +313,7 @@ export default function ResourceLibrary() {
                   type="button"
                   onClick={e => handleOpenExternal(r.externalUrl, e)}
                   title={`Redirect to authentic ${r.sourceOrg} page`}
-                  className="mono text-[10px] text-muted hover:text-ink border border-divider px-2 py-1 rounded bg-surface hover:bg-surface-2 transition-colors"
+                  className="mono text-[12px] text-muted hover:text-ink border border-divider px-2 py-1 rounded bg-surface hover:bg-surface-2 transition-colors"
                 >
                   Official Source <Icon name="external" />
                 </button>
@@ -323,7 +323,7 @@ export default function ResourceLibrary() {
                   <button
                     type="button"
                     onClick={e => handleOpenPdf(r, e)}
-                    className="mono text-[10px] font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] px-2.5 py-1 rounded transition-colors"
+                    className="mono text-[12px] font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] px-2.5 py-1 rounded transition-colors"
                   >
                     Open PDF <Icon name="external" />
                   </button>
@@ -334,7 +334,7 @@ export default function ResourceLibrary() {
                       e.stopPropagation()
                       setSelectedResource(r)
                     }}
-                    className="mono text-[10px] font-semibold text-accent hover:text-accent-strong hover:underline"
+                    className="mono text-[12px] font-semibold text-accent hover:text-accent-strong hover:underline"
                   >
                     Read Guide →
                   </button>
@@ -373,7 +373,7 @@ export default function ResourceLibrary() {
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span
-                    className="mono text-[9px] font-semibold px-2 py-0.5 rounded"
+                    className="mono text-[12px] font-semibold px-2 py-0.5 rounded"
                     style={{
                       color: themeText(TYPE_TEXT[selectedResource.type] || '#374151'),
                       background: themeBg(TYPE_COLORS[selectedResource.type] || '#F1F5F9'),
@@ -381,9 +381,9 @@ export default function ResourceLibrary() {
                   >
                     {selectedResource.type.toUpperCase()}
                   </span>
-                  <span className="mono text-[10px] text-muted">{selectedResource.category}</span>
-                  <span className="mono text-[10px] text-subtle">·</span>
-                  <span className="mono text-[10px] text-muted">{selectedResource.difficulty}</span>
+                  <span className="mono text-[12px] text-muted">{selectedResource.category}</span>
+                  <span className="mono text-[12px] text-subtle">·</span>
+                  <span className="mono text-[12px] text-muted">{selectedResource.difficulty}</span>
                 </div>
                 <h2 className="text-lg font-bold text-ink plex leading-snug">
                   {selectedResource.title}
@@ -411,7 +411,7 @@ export default function ResourceLibrary() {
                 <button
                   type="button"
                   onClick={e => handleOpenExternal(selectedResource.externalUrl, e)}
-                  className="mono text-[10px] bg-blue-600 text-white px-3 py-1.5 rounded font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap self-end sm:self-auto"
+                  className="mono text-[12px] bg-blue-600 text-white px-3 py-1.5 rounded font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap self-end sm:self-auto"
                 >
                   Visit Official Source <Icon name="external" />
                 </button>
@@ -425,7 +425,7 @@ export default function ResourceLibrary() {
               {/* Key Takeaways */}
               {selectedResource.keyTakeaways && selectedResource.keyTakeaways.length > 0 && (
                 <div className="bg-amber-50/70 border border-amber-200 rounded p-4">
-                  <div className="mono text-[10px] font-bold text-amber-900 tracking-wider uppercase mb-2 flex items-center gap-1.5">
+                  <div className="mono text-[12px] font-bold text-amber-900 tracking-wider uppercase mb-2 flex items-center gap-1.5">
                     <Icon name="zap" /> Key Examination Rules & Takeaways
                   </div>
                   <ul className="space-y-1.5 text-xs text-amber-950">
@@ -454,28 +454,28 @@ export default function ResourceLibrary() {
 
             {/* Modal Footer */}
             <div className="px-6 py-3.5 border-t border-divider bg-surface-2 flex items-center justify-between">
-              <div className="mono text-[10px] text-muted">
+              <div className="mono text-[12px] text-muted">
                 ★ {selectedResource.rating} rating · {selectedResource.reads.toLocaleString()} readers
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="mono text-[10px] px-3 py-1.5 border border-line-strong rounded bg-surface text-ink-3 hover:bg-surface-3 transition-colors"
+                  className="mono text-[12px] px-3 py-1.5 border border-line-strong rounded bg-surface text-ink-3 hover:bg-surface-3 transition-colors"
                 >
                   Print / Save <Icon name="printer" />
                 </button>
                 <button
                   type="button"
                   onClick={e => handleOpenExternal(selectedResource.externalUrl, e)}
-                  className="mono text-[10px] px-3 py-1.5 bg-navy text-white rounded hover:bg-slate-800 transition-colors font-medium"
+                  className="mono text-[12px] px-3 py-1.5 bg-navy text-white rounded hover:bg-slate-800 transition-colors font-medium"
                 >
                   Open Official External Page <Icon name="external" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedResource(null)}
-                  className="mono text-[10px] px-3 py-1.5 border border-line-strong rounded bg-surface text-ink-3 hover:bg-surface-3 transition-colors"
+                  className="mono text-[12px] px-3 py-1.5 border border-line-strong rounded bg-surface text-ink-3 hover:bg-surface-3 transition-colors"
                 >
                   Close
                 </button>

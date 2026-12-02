@@ -320,7 +320,7 @@ export default function AdminDashboard() {
         <div className="border-l-2 border-violet pl-3">
           <div className="font-mono text-xs uppercase tracking-wider text-graphite-light">Signed in as Administrator</div>
           <div className="font-plex text-sm font-semibold text-ink">{currentAdmin?.name || 'Pulok Akibuzzaman'}</div>
-          <div className="font-mono text-[11px] text-accent">{currentAdmin?.email || 'pulok519@gmail.com'}</div>
+          <div className="font-mono text-[12px] text-accent">{currentAdmin?.email || 'pulok519@gmail.com'}</div>
         </div>
       </div>
 
@@ -423,17 +423,17 @@ export default function AdminDashboard() {
                     <tr key={user.id} className="hover:bg-surface-2 transition-colors">
                       <td className="px-5 py-4">
                         <div className="font-plex text-xs font-semibold text-ink">{user.name}</div>
-                        <div className="font-mono text-[11px] text-graphite-light">{user.email} · {user.country}</div>
+                        <div className="font-mono text-[12px] text-graphite-light">{user.email} · {user.country}</div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`font-mono text-[10px] px-2 py-0.5 rounded font-bold ${
+                        <span className={`font-mono text-[12px] px-2 py-0.5 rounded font-bold ${
                           user.role === 'Admin' ? 'bg-purple-100 text-purple-800' : user.role === 'Instructor' ? 'bg-blue-100 text-blue-800' : 'bg-surface-3 text-ink-2'
                         }`}>
                           {user.role}
                         </span>
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`font-mono text-[10px] px-2 py-0.5 rounded font-bold ${
+                        <span className={`font-mono text-[12px] px-2 py-0.5 rounded font-bold ${
                           user.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                         }`}>
                           {user.status}
@@ -477,9 +477,9 @@ export default function AdminDashboard() {
                   <div key={bookKey} className="p-3 bg-surface-2 border border-divider rounded">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs text-ink">{book.title}</span>
-                      <span className="mono text-[9px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ONLINE</span>
+                      <span className="mono text-[12px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ONLINE</span>
                     </div>
-                    <div className="mt-1 font-mono text-[11px] text-graphite-light">
+                    <div className="mt-1 font-mono text-[12px] text-graphite-light">
                       {testCount} Tests · Full HTTP 206 Streaming
                     </div>
                   </div>
@@ -662,25 +662,25 @@ export default function AdminDashboard() {
                   <div key={pIdx} className="border border-divider rounded p-4 bg-surface-2">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-electric">PART {passage.part} · Questions {passage.range[0]}–{passage.range[1]}</span>
-                      <span className="font-mono text-[11px] text-graphite-light">{passage.paragraphs.length} Paragraphs</span>
+                      <span className="font-mono text-[12px] text-graphite-light">{passage.paragraphs.length} Paragraphs</span>
                     </div>
                     <h4 className="mt-2 font-plex text-sm font-bold text-ink">{passage.title}</h4>
                     {passage.subtitle && <p className="text-xs italic text-graphite-mid">{passage.subtitle}</p>}
 
                     {/* Questions Sample */}
                     <div className="mt-4 space-y-3">
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">Questions Sample:</div>
+                      <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Questions Sample:</div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {passage.questions.slice(0, 6).map(q => (
                           <div key={q.id} className="p-3 bg-surface border border-divider rounded">
                             <div className="flex items-center justify-between">
                               <span className="font-mono text-xs font-bold text-ink">Q{q.id} ({q.kind})</span>
-                              <span className="font-mono text-[10px] text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                              <span className="font-mono text-[12px] text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                                 Key: {Array.isArray(scannedAnswers[q.id]) ? scannedAnswers[q.id].join(' / ') : String(scannedAnswers[q.id] || '—')}
                               </span>
                             </div>
                             <p className="mt-1 text-xs text-ink line-clamp-2">{q.prompt}</p>
-                            {q.instruction && <p className="mt-1 font-mono text-[10px] text-graphite-light">{q.instruction}</p>}
+                            {q.instruction && <p className="mt-1 font-mono text-[12px] text-graphite-light">{q.instruction}</p>}
                           </div>
                         ))}
                       </div>
@@ -714,7 +714,7 @@ export default function AdminDashboard() {
                   <div key={test.id} className="py-3 flex items-center justify-between">
                     <div>
                       <div className="font-plex text-xs font-bold text-ink">{test.title}</div>
-                      <div className="font-mono text-[11px] text-graphite-light">
+                      <div className="font-mono text-[12px] text-graphite-light">
                         Book {test.book} · Test {test.testNumber} · {test.module} · {test.passages.flatMap(p => p.questions).length} Qs · {test.duration} mins
                       </div>
                     </div>
@@ -823,7 +823,7 @@ export default function AdminDashboard() {
                     </button>
                   </div>
                 </div>
-                <div className="mt-1 text-[11px] text-graphite-light font-mono">
+                <div className="mt-1 text-[12px] text-graphite-light font-mono">
                   Tip: SharePoint sharing links should include <code>?download=1</code> at the end for direct audio streaming.
                 </div>
               </div>
@@ -873,7 +873,7 @@ export default function AdminDashboard() {
                       <td className="px-5 py-3 text-ink">Book {track.book}</td>
                       <td className="px-5 py-3 text-ink">Test {track.test} · Part {track.part}</td>
                       <td className="px-5 py-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded text-[12px] font-bold ${
                           track.isCustom ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
                         }`}>
                           {track.isCustom ? 'ADMIN CUSTOM' : 'OFFICIAL SHAREPOINT'}
@@ -882,7 +882,7 @@ export default function AdminDashboard() {
                       <td className="px-5 py-3 flex items-center gap-2">
                         <button
                           onClick={() => handleTestAudioPlayback(track.url)}
-                          className="text-electric hover:underline text-[11px]"
+                          className="text-electric hover:underline text-[12px]"
                         >
                           <Icon name="play" /> Test Play
                         </button>
@@ -890,14 +890,14 @@ export default function AdminDashboard() {
                           href={track.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-graphite-mid hover:text-ink text-[11px] underline"
+                          className="text-graphite-mid hover:text-ink text-[12px] underline"
                         >
                           Open URL
                         </a>
                         {track.isCustom && (
                           <button
                             onClick={() => handleDeleteSharepointTrack(track.key)}
-                            className="text-rose-600 hover:underline text-[11px] ml-2"
+                            className="text-rose-600 hover:underline text-[12px] ml-2"
                           >
                             Reset
                           </button>

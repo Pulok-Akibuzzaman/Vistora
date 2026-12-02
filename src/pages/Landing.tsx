@@ -222,7 +222,7 @@ export default function Landing() {
                 <div className="float-c flex items-center gap-3 bg-navy-mid/80 backdrop-blur border border-[#334155] px-4 py-3 shadow-2xl shadow-black/30" style={{ borderRadius: 4, animationDelay: chip.bobOffset }}>
                   <span className="w-8 h-8 flex items-center justify-center bg-[#DC2626]/15 text-[#F87171] text-sm" style={{ borderRadius: 3 }}>{chip.icon}</span>
                   <div>
-                    <div className="text-[10px] text-subtle">{chip.label}</div>
+                    <div className="text-[12px] text-subtle">{chip.label}</div>
                     <div className="mono text-sm font-semibold text-white">{chip.value}</div>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function Landing() {
           <div className="hero-in" style={cssVars({ '--delay': '0ms' })}>
             <div className="inline-flex items-center gap-2 bg-navy-mid border border-[#DC2626]/30 px-4 py-1.5 mb-8" style={{ borderRadius: 3 }}>
               <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] anim-pulse-dot" />
-              <span className="mono text-[10px] text-[#F87171] tracking-widest">
+              <span className="mono text-[12px] text-[#F87171] tracking-widest">
                 {isAuthenticated
                   ? `WELCOME BACK, ${(user?.name || 'STUDENT').toUpperCase()} · TARGET BAND ${user?.targetBand ?? 7.5}`
                   : 'AI-POWERED IELTS PREPARATION PLATFORM'}
@@ -300,7 +300,7 @@ export default function Landing() {
             {platformStats.map((s, i) => (
               <div key={s.label} className="hero-in text-center" style={cssVars({ '--delay': `${680 + i * 90}ms` })}>
                 <div className="mono text-2xl font-semibold text-white tabular-nums"><CountUp value={s.val} delay={700 + i * 90} /></div>
-                <div className="text-[11px] text-muted mt-0.5">{s.label}</div>
+                <div className="text-[12px] text-muted mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
@@ -309,7 +309,7 @@ export default function Landing() {
         {/* Scroll cue */}
         <div className="absolute bottom-24 inset-x-0 z-10 flex justify-center">
           <a href="#features" className="hero-in group flex flex-col items-center gap-2" style={cssVars({ '--delay': '1400ms' })} aria-label="Scroll to features">
-            <span className="mono text-[9px] tracking-[0.3em] text-muted group-hover:text-[#F87171] transition-colors">SCROLL</span>
+            <span className="mono text-[12px] tracking-[0.3em] text-muted group-hover:text-[#F87171] transition-colors">SCROLL</span>
             <span className="relative block w-px h-8 overflow-hidden bg-navy-light">
               <span className="scroll-cue-dot absolute inset-x-0 top-0 h-1/3 bg-[#DC2626]" />
             </span>
@@ -353,7 +353,7 @@ export default function Landing() {
                       <div className="w-10 h-10 flex items-center justify-center text-lg border transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" style={{ background: themeBg(f.bg), borderColor: themeBg(f.bg), borderRadius: 4, color: themeText(f.color) }}>
                         {f.icon}
                       </div>
-                      <span className="mono text-[9px] tracking-widest" style={{ color: themeText(f.color) }}>{f.tag}</span>
+                      <span className="mono text-[12px] tracking-widest" style={{ color: themeText(f.color) }}>{f.tag}</span>
                     </div>
                     <h3 className="text-[15px] font-semibold text-ink mb-2" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>{f.title}</h3>
                     <p className="text-[12px] text-muted leading-relaxed">{f.desc}</p>
@@ -439,7 +439,7 @@ export default function Landing() {
                   </div>
                   <div className="flex-1">
                     <div className="text-sm font-semibold text-ink plex">{t.name}</div>
-                    <div className="text-[11px] text-subtle">{t.country}</div>
+                    <div className="text-[12px] text-subtle">{t.country}</div>
                   </div>
                   <div className="text-right">
                     <div className="mono text-xs text-subtle line-through">{t.prev}</div>
@@ -449,7 +449,7 @@ export default function Landing() {
                   </div>
                 </div>
                 <p className="text-[12px] text-graphite leading-relaxed mb-3">"{t.text}"</p>
-                <div className="mono text-[10px] text-subtle tracking-wide">{t.program}</div>
+                <div className="mono text-[12px] text-subtle tracking-wide">{t.program}</div>
               </div>
             </Reveal>
           ))}

@@ -266,7 +266,7 @@ export default function Auth({ mode }: { mode: AuthMode }) {
                       }`}
                     >
                       <div className="font-plex text-sm">{m}</div>
-                      <div className="mt-0.5 font-mono text-[10px] text-graphite-light">
+                      <div className="mt-0.5 font-mono text-[12px] text-graphite-light">
                         {m === 'Academic' ? 'University & scholarships' : 'Work & migration'}
                       </div>
                     </button>

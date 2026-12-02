@@ -105,7 +105,7 @@ export default function Layout() {
             </div>
             <div>
               <span className={`font-bold text-sm tracking-tight ${isDarkHeader ? 'text-white' : 'text-ink'}`} style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Vistora</span>
-              <span className="mono text-[10px] text-accent ml-1 tracking-widest">AI</span>
+              <span className="mono text-[12px] text-accent ml-1 tracking-widest">AI</span>
             </div>
           </NavLink>
 
@@ -113,15 +113,15 @@ export default function Layout() {
           <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {showGuestLandingNav ? (
               <>
-                <a href="#features" className="px-3 py-2 text-[11px] text-subtle hover:text-white tracking-wider uppercase font-medium transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Features</a>
-                <a href="#how-it-works" className="px-3 py-2 text-[11px] text-subtle hover:text-white tracking-wider uppercase font-medium transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>How It Works</a>
-                <a href="#testimonials" className="px-3 py-2 text-[11px] text-subtle hover:text-white tracking-wider uppercase font-medium transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Testimonials</a>
+                <a href="#features" className="px-3 py-2 text-[12px] text-subtle hover:text-white tracking-wider uppercase font-medium transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Features</a>
+                <a href="#how-it-works" className="px-3 py-2 text-[12px] text-subtle hover:text-white tracking-wider uppercase font-medium transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>How It Works</a>
+                <a href="#testimonials" className="px-3 py-2 text-[12px] text-subtle hover:text-white tracking-wider uppercase font-medium transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Testimonials</a>
               </>
             ) : isAuthPage ? null : (
               NAV.map(n => (
                 <NavLink key={n.to} to={n.to}
                   className={({ isActive }) =>
-                    `px-3 py-2 text-[11px] tracking-wider uppercase font-medium transition-colors border-b-2 ${
+                    `px-3 py-2 text-[12px] tracking-wider uppercase font-medium transition-colors border-b-2 ${
                       isActive
                         ? 'text-accent border-[#DC2626]'
                         : isDarkHeader
@@ -140,8 +140,8 @@ export default function Layout() {
             <div className="hidden sm:flex items-center gap-2">
               {!isAuthenticated ? (
                 <>
-                  <NavLink to="/login" className={`text-[11px] font-medium px-3 py-2 transition-colors ${isDarkHeader ? 'text-subtle hover:text-white' : 'text-muted hover:text-ink'}`} style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Sign In</NavLink>
-                  <NavLink to="/signup" className="text-[11px] font-semibold text-white bg-[#DC2626] px-4 py-2 hover:bg-[#B91C1C] transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif', borderRadius: 3 }}>
+                  <NavLink to="/login" className={`text-[12px] font-medium px-3 py-2 transition-colors ${isDarkHeader ? 'text-subtle hover:text-white' : 'text-muted hover:text-ink'}`} style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>Sign In</NavLink>
+                  <NavLink to="/signup" className="text-[12px] font-semibold text-white bg-[#DC2626] px-4 py-2 hover:bg-[#B91C1C] transition-colors" style={{ fontFamily: 'IBM Plex Sans, sans-serif', borderRadius: 3 }}>
                     Create Account
                   </NavLink>
                 </>
@@ -165,26 +165,26 @@ export default function Layout() {
                         )}
                       </span>
                       <span className="hidden xl:block text-left">
-                        <span className={`block text-[10px] font-semibold ${isDarkHeader ? 'text-white' : 'text-ink'}`}>{user?.name || 'My Account'}</span>
-                        <span className="block mono text-[8px] uppercase tracking-wider text-subtle">{user?.role || 'Student'} account</span>
+                        <span className={`block text-[12px] font-semibold ${isDarkHeader ? 'text-white' : 'text-ink'}`}>{user?.name || 'My Account'}</span>
+                        <span className="block mono text-[12px] uppercase tracking-wider text-subtle">{user?.role || 'Student'} account</span>
                       </span>
-                      <span className={`mono text-[9px] ${isDarkHeader ? 'text-slate-400' : 'text-subtle'}`}>⌄</span>
+                      <span className={`mono text-[12px] ${isDarkHeader ? 'text-slate-400' : 'text-subtle'}`}>⌄</span>
                     </button>
                     {accountOpen && (
                       <div onClick={() => setAccountOpen(false)} className="absolute right-0 top-full mt-2 w-64 border border-divider bg-surface p-2 shadow-xl z-50" style={{ borderRadius: 4 }}>
                         <div className="border-b border-divider-soft px-3 py-2">
                           <div className="text-xs font-semibold text-ink">{user?.name}</div>
-                          <div className="mt-0.5 text-[10px] text-subtle truncate">{user?.email}</div>
+                          <div className="mt-0.5 text-[12px] text-subtle truncate">{user?.email}</div>
                         </div>
                         <NavLink to="/profile" className="mt-1 flex items-center justify-between px-3 py-2.5 text-xs text-graphite hover:bg-surface-2">
-                          <span>Profile & Settings</span><span className="mono text-[9px] text-accent uppercase">{user?.role || 'STUDENT'}</span>
+                          <span>Profile & Settings</span><span className="mono text-[12px] text-accent uppercase">{user?.role || 'STUDENT'}</span>
                         </NavLink>
                         <NavLink to="/dashboard" className="flex items-center justify-between px-3 py-2.5 text-xs text-graphite hover:bg-surface-2">
-                          <span>Dashboard</span><span className="mono text-[9px] text-positive">{user?.currentBand ? `BAND ${user.currentBand.toFixed(1)}` : `TARGET ${user?.targetBand || 8.0}`}</span>
+                          <span>Dashboard</span><span className="mono text-[12px] text-positive">{user?.currentBand ? `BAND ${user.currentBand.toFixed(1)}` : `TARGET ${user?.targetBand || 8.0}`}</span>
                         </NavLink>
                         {user?.role === 'Admin' && (
                           <NavLink to="/admin" className="flex items-center justify-between px-3 py-2.5 text-xs text-graphite hover:bg-surface-2">
-                            <span>Admin console</span><span className="mono text-[9px] text-accent-2">ADMIN</span>
+                            <span>Admin console</span><span className="mono text-[12px] text-accent-2">ADMIN</span>
                           </NavLink>
                         )}
                         <button type="button" onClick={signOut} className="mt-1 block w-full border-t border-divider-soft px-3 py-2.5 text-left text-xs font-medium text-accent hover:bg-electric-soft">
@@ -257,19 +257,19 @@ export default function Layout() {
                 </div>
                 <span className="text-white font-bold text-sm plex">Vistora AI</span>
               </div>
-              <p className="text-ink-4 text-[11px] leading-relaxed">AI-powered IELTS preparation platform for ambitious learners worldwide.</p>
+              <p className="text-ink-4 text-[12px] leading-relaxed">AI-powered IELTS preparation platform for ambitious learners worldwide.</p>
             </div>
             {FOOTER_LINKS.map(col => (
               <div key={col.title}>
-                <div className="mono text-[10px] text-ink-4 tracking-widest mb-3">{col.title.toUpperCase()}</div>
-                {col.links.filter(link => link.to !== '/admin' || user?.role === 'Admin').map(link => <NavLink key={link.to} to={link.to} className="block text-muted text-[11px] hover:text-subtle transition-colors mb-1.5">{link.label}</NavLink>)}
+                <div className="mono text-[12px] text-ink-4 tracking-widest mb-3">{col.title.toUpperCase()}</div>
+                {col.links.filter(link => link.to !== '/admin' || user?.role === 'Admin').map(link => <NavLink key={link.to} to={link.to} className="block text-muted text-[12px] hover:text-subtle transition-colors mb-1.5">{link.label}</NavLink>)}
               </div>
             ))}
           </div>
           <div className="blueprint-rule mb-4" />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="mono text-[10px] text-ink-3">© 2026 VISTORA AI · ALL RIGHTS RESERVED</span>
-            <span className="mono text-[10px] text-ink-3">IELTS PREPARATION PLATFORM · CSE412 EAST WEST UNIVERSITY</span>
+            <span className="mono text-[12px] text-ink-3">© 2026 VISTORA AI · ALL RIGHTS RESERVED</span>
+            <span className="mono text-[12px] text-ink-3">IELTS PREPARATION PLATFORM · CSE412 EAST WEST UNIVERSITY</span>
           </div>
         </div>
       </footer>

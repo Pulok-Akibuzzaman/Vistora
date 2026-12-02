@@ -210,7 +210,7 @@ function ResultDetail({ result, userName }: { result: StoredExamResult; userName
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`inline-block border px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${badgeInfo.bg}`}>
+              <span className={`inline-block border px-2.5 py-0.5 font-mono text-[12px] font-bold uppercase tracking-wider ${badgeInfo.bg}`}>
                 {badgeInfo.label}
               </span>
               <span className="font-mono text-xs uppercase tracking-wider text-graphite-light">
@@ -233,7 +233,7 @@ function ResultDetail({ result, userName }: { result: StoredExamResult; userName
             <div>
               <div className="font-mono text-xs uppercase tracking-wider text-graphite-light">Overall Band</div>
               <div className="mt-1 font-plex text-base font-semibold text-ink">{descriptor}</div>
-              <div className="font-mono text-[11px] text-graphite-light">IELTS 9-Band Scale</div>
+              <div className="font-mono text-[12px] text-graphite-light">IELTS 9-Band Scale</div>
             </div>
           </div>
         </div>
@@ -276,28 +276,28 @@ function ResultDetail({ result, userName }: { result: StoredExamResult; userName
             </div>
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="border-l-2 border-purple-500 pl-3">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">Duration</div>
+                <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Duration</div>
                 <div className="mt-1 font-mono text-xl font-bold text-ink">
                   {speakingDuration > 0 ? `${Math.floor(speakingDuration / 60)}m ${Math.round(speakingDuration % 60)}s` : 'Recorded'}
                 </div>
               </div>
               <div className="border-l-2 border-indigo-500 pl-3">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">Words Spoken</div>
+                <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Words Spoken</div>
                 <div className="mt-1 font-mono text-xl font-bold text-ink">{speakingWords} words</div>
               </div>
               <div className="border-l-2 border-emerald-500 pl-3">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">Speech Pace</div>
+                <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Speech Pace</div>
                 <div className="mt-1 font-mono text-xl font-bold text-ink">
                   {speakingWpm > 0 ? `${speakingWpm} WPM` : '—'}
                 </div>
-                <div className="mt-0.5 font-mono text-[10px] text-graphite-light">
+                <div className="mt-0.5 font-mono text-[12px] text-graphite-light">
                   {speakingWpm <= 0 ? 'Not measured' : speakingWpm < 70 ? 'Low pace / hesitation' : speakingWpm < 120 ? 'Controlled pace' : 'Natural flow'}
                 </div>
               </div>
               <div className="border-l-2 border-rose-500 pl-3">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">AI Evaluator</div>
+                <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">AI Evaluator</div>
                 <div className="mt-1 font-mono text-xl font-bold text-rose-600">Puku AI</div>
-                <div className="mt-0.5 font-mono text-[10px] text-graphite-light">Official IELTS Rubric</div>
+                <div className="mt-0.5 font-mono text-[12px] text-graphite-light">Official IELTS Rubric</div>
               </div>
             </div>
           </section>
@@ -495,7 +495,7 @@ function ResultDetail({ result, userName }: { result: StoredExamResult; userName
                         item.correct ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'
                       }`}
                     >
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">Your Response</div>
+                      <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Your Response</div>
                       <div
                         className={`mt-1 font-mono text-sm font-bold ${
                           item.correct ? 'text-emerald-800' : 'text-rose-600'
@@ -506,7 +506,7 @@ function ResultDetail({ result, userName }: { result: StoredExamResult; userName
                     </div>
 
                     <div className="rounded-sm border border-emerald-300 bg-emerald-50/50 p-3">
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-emerald-800">Correct Answer</div>
+                      <div className="font-mono text-[12px] uppercase tracking-wider text-emerald-800">Correct Answer</div>
                       <div className="mt-1 font-mono text-sm font-bold text-emerald-800">
                         {item.accepted.join(' / ')}
                       </div>
@@ -633,13 +633,13 @@ function ResultDetail({ result, userName }: { result: StoredExamResult; userName
 
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <div className="rounded-sm border border-divider p-2.5">
-                    <div className="font-mono text-[10px] uppercase text-graphite-light">Your Response</div>
+                    <div className="font-mono text-[12px] uppercase text-graphite-light">Your Response</div>
                     <div className={`mt-0.5 font-mono text-sm font-bold ${item.correct ? 'text-emerald-800' : 'text-rose-600'}`}>
                       {item.userAns || <span className="font-normal italic text-graphite-light">(No answer)</span>}
                     </div>
                   </div>
                   <div className="rounded-sm border border-emerald-300 bg-emerald-50/40 p-2.5">
-                    <div className="font-mono text-[10px] uppercase text-emerald-800">Accepted Answer</div>
+                    <div className="font-mono text-[12px] uppercase text-emerald-800">Accepted Answer</div>
                     <div className="mt-0.5 font-mono text-sm font-bold text-emerald-800">
                       {item.accepted.join(' / ')}
                     </div>
@@ -867,7 +867,7 @@ export default function Results() {
                           {result.overallBand === null ? '—' : result.overallBand.toFixed(1)}
                         </span>
                       </div>
-                      <div className="mt-2 flex items-center justify-between font-mono text-[11px]">
+                      <div className="mt-2 flex items-center justify-between font-mono text-[12px]">
                         <span className={`inline-block rounded-xs border px-1.5 py-0.5 ${badge.bg}`}>
                           {badge.label}
                         </span>

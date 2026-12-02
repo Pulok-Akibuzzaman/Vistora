@@ -480,9 +480,9 @@ function ListeningExam({
       <header className="z-10 flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-800 bg-[#0B1320]/95 px-4 backdrop-blur-md sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <span className="text-xl font-black tracking-tight text-[#FF334B] sm:text-2xl">IELTS</span>
-          <span className="hidden rounded border border-rose-500/30 bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-300 sm:inline-flex">ACADEMIC</span>
+          <span className="hidden rounded border border-rose-500/30 bg-rose-500/15 px-2 py-0.5 text-[12px] font-bold text-rose-300 sm:inline-flex">ACADEMIC</span>
           <div className="hidden h-4 w-px bg-slate-800 sm:block" />
-          <div className="min-w-0 text-[11px] text-slate-400 sm:text-xs">
+          <div className="min-w-0 text-[12px] text-slate-400 sm:text-xs">
             <div className="truncate text-slate-300">IELTS {selectedBook} · Test {selectedTestNumber}</div>
             <div className="font-semibold text-rose-400">Listening Module</div>
           </div>
@@ -490,17 +490,17 @@ function ListeningExam({
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-2 rounded-md border border-slate-700 bg-[#0F172A] px-3 py-1.5 sm:px-4">
             <span className="h-2 w-2 rounded-full bg-amber-400" />
-            <span className="hidden text-[10px] font-semibold uppercase text-slate-400 sm:inline">Remaining</span>
+            <span className="hidden text-[12px] font-semibold uppercase text-slate-400 sm:inline">Remaining</span>
             <span className="font-mono text-sm font-bold tabular-nums text-amber-300">{formatTime(timeLeft)}</span>
           </div>
           <div className="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 md:flex">
-            <span className="font-mono text-[11px] font-medium text-emerald-400">{answered}/{totalQuestions} answered</span>
+            <span className="font-mono text-[12px] font-medium text-emerald-400">{answered}/{totalQuestions} answered</span>
             <div className="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
               <div className="h-full bg-emerald-400 transition-all duration-300 rounded-full" style={{ width: `${Math.min(100, (answered / (totalQuestions || 1)) * 100)}%` }} />
             </div>
           </div>
           <ThemeToggle className="h-9 w-9 rounded-lg border-slate-700 bg-slate-800/80 text-slate-200 hover:text-white hover:border-slate-500" />
-          <button onClick={onFinish} className="flex items-center gap-1.5 rounded-lg border border-rose-500/60 px-3 py-2 text-[11px] font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white sm:px-3.5">
+          <button onClick={onFinish} className="flex items-center gap-1.5 rounded-lg border border-rose-500/60 px-3 py-2 text-[12px] font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white sm:px-3.5">
             <span className="hidden sm:inline">End Test</span><span className="sm:hidden">End</span>
           </button>
         </div>
@@ -510,12 +510,12 @@ function ListeningExam({
         <aside className="flex max-h-[42vh] w-full shrink-0 flex-col gap-3 overflow-y-auto border-b border-slate-800 bg-[#0B1220] p-3 md:max-h-none md:w-72 md:border-b-0 md:border-r md:p-4 xl:w-80">
           <section className="space-y-3 rounded-lg border border-slate-800 bg-[#111A2E] p-3.5" aria-label="Audio playback">
             <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-slate-400">
                 <span className={`h-2 w-2 rounded-full ${audioPlaying ? 'bg-rose-400' : 'bg-slate-500'}`} />Audio Playback
               </span>
-              <button type="button" onClick={cycleSpeed} className="rounded-sm border border-slate-700 bg-slate-800 px-2 py-1 font-mono text-[10px] text-slate-300 transition-colors hover:border-slate-600 hover:text-white" title="Playback speed">{playbackSpeed}x</button>
+              <button type="button" onClick={cycleSpeed} className="rounded-sm border border-slate-700 bg-slate-800 px-2 py-1 font-mono text-[12px] text-slate-300 transition-colors hover:border-slate-600 hover:text-white" title="Playback speed">{playbackSpeed}x</button>
             </div>
-            <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+            <div className="flex items-center justify-between gap-2 text-[12px] text-slate-400">
               <span className="truncate" title={effectiveAudioTitle}>{effectiveAudioTitle}</span>
               {getSharepointAudioUrl(selectedBook, selectedTestNumber, currentPart) && (
                 <a
@@ -529,7 +529,7 @@ function ListeningExam({
                 </a>
               )}
             </div>
-            <div className="flex items-center justify-between font-mono text-[10px]">
+            <div className="flex items-center justify-between font-mono text-[12px]">
               <span className="text-rose-400">{formatTime(currentTime)}</span><span className="text-slate-500">{formatTime(duration)}</span>
             </div>
             <input type="range" min={0} max={duration || 100} step={0.5} value={currentTime} onChange={handleSliderChange} aria-label="Audio timeline" className="listening-audio-range w-full" />
@@ -546,12 +546,12 @@ function ListeningExam({
                 <input type="range" min={0} max={1} step={0.05} value={isMuted ? 0 : volume} onChange={handleVolumeChange} aria-label="Volume slider" className="listening-audio-range w-12" />
               </div>
             </div>
-            <label className="block cursor-pointer rounded-sm border border-slate-700 px-2.5 py-2 text-center text-[10px] text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800/60 hover:text-white">
+            <label className="block cursor-pointer rounded-sm border border-slate-700 px-2.5 py-2 text-center text-[12px] text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800/60 hover:text-white">
               {isCustomUpload ? 'Replace audio file' : 'Use a different audio file'}
               <input className="sr-only" type="file" accept="audio/*" onChange={event => onAudioFile(event.target.files?.[0])} />
             </label>
             {audioError && (
-              <div role="alert" className="space-y-2 rounded-lg border border-rose-800/80 bg-rose-950/70 p-2.5 text-[11px] text-rose-200">
+              <div role="alert" className="space-y-2 rounded-lg border border-rose-800/80 bg-rose-950/70 p-2.5 text-[12px] text-rose-200">
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-semibold text-rose-300"><Icon name="alert" /> Could not stream Part {currentPart} online</span>
                   <button
@@ -562,12 +562,12 @@ function ListeningExam({
                         audioRef.current.load()
                       }
                     }}
-                    className="shrink-0 rounded border border-rose-700 bg-rose-900/60 px-2 py-0.5 text-[10px] text-rose-200 hover:bg-rose-800"
+                    className="shrink-0 rounded border border-rose-700 bg-rose-900/60 px-2 py-0.5 text-[12px] text-rose-200 hover:bg-rose-800"
                   >
                     Retry
                   </button>
                 </div>
-                <p className="text-[10px] leading-relaxed text-rose-300/80">
+                <p className="text-[12px] leading-relaxed text-rose-300/80">
                   SharePoint streams from institutional accounts require university sign-in or restrict cross-origin playback in external web apps.
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -576,12 +576,12 @@ function ListeningExam({
                       href={getSharepointAudioUrl(selectedBook, selectedTestNumber, currentPart)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded bg-rose-600 px-2 py-1 text-[10px] font-bold text-white transition hover:bg-rose-500"
+                      className="inline-flex items-center gap-1 rounded bg-rose-600 px-2 py-1 text-[12px] font-bold text-white transition hover:bg-rose-500"
                     >
                       <span><Icon name="external" /> Open in SharePoint / Download</span>
                     </a>
                   )}
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-slate-600 bg-slate-800 px-2 py-1 text-[10px] font-semibold text-slate-200 transition hover:border-slate-400 hover:text-white">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-slate-600 bg-slate-800 px-2 py-1 text-[12px] font-semibold text-slate-200 transition hover:border-slate-400 hover:text-white">
                     <span><Icon name="folder" /> Select Local MP3 from Database</span>
                     <input
                       className="sr-only"
@@ -602,25 +602,25 @@ function ListeningExam({
           </section>
           <div className="rounded-lg border border-slate-800 bg-[#111A2E] p-3">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400">Current Section</span>
-              <span className="rounded border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-300">Part {currentPart}</span>
+              <span className="text-[12px] font-bold uppercase tracking-wider text-rose-400">Current Section</span>
+              <span className="rounded border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 font-mono text-[12px] font-semibold text-rose-300">Part {currentPart}</span>
             </div>
             <h2 className="text-sm font-bold text-white">Questions {partStart}–{partEnd}</h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{partTitle}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-slate-400">{partTitle}</p>
           </div>
 
           <div className="space-y-2 rounded-lg border border-slate-800 bg-[#111A2E] p-3">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-rose-400">
+            <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-rose-400">
               <span aria-hidden="true">!</span><span>Instructions</span>
             </div>
             <p className="text-xs font-medium leading-relaxed text-slate-200">{partInstruction}</p>
-            <p className="border-t border-slate-800 pt-2 text-[10px] leading-relaxed text-slate-400">Listen carefully and review your answers before ending the test.</p>
+            <p className="border-t border-slate-800 pt-2 text-[12px] leading-relaxed text-slate-400">Listen carefully and review your answers before ending the test.</p>
           </div>
 
           <section className="space-y-3 rounded-lg border border-slate-800 bg-[#111A2E] p-3.5" aria-label="Question matrix">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Question Matrix</h3>
-              <span className="font-mono text-[10px] font-semibold text-emerald-400">{partAnswered} of 10 done</span>
+              <h3 className="text-[12px] font-bold uppercase tracking-wider text-slate-300">Question Matrix</h3>
+              <span className="font-mono text-[12px] font-semibold text-emerald-400">{partAnswered} of 10 done</span>
             </div>
             <div className="grid grid-cols-5 gap-2">
               {Array.from({ length: 10 }, (_, index) => partStart + index).map(id => {
@@ -637,13 +637,13 @@ function ListeningExam({
                     className={`relative flex h-9 flex-col items-center justify-center rounded-md border font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400 ${isActive ? 'border-rose-400 bg-rose-500/15 font-bold text-rose-200' : isAnswered ? 'border-emerald-500/40 bg-emerald-500/15 font-bold text-emerald-300 hover:bg-emerald-500/25' : 'border-slate-800 bg-[#0A101C] text-slate-400 hover:border-slate-600 hover:text-white'}`}
                   >
                     <span>{id}</span>
-                    {isAnswered && !isActive && <span className="-mt-1 text-[8px] text-emerald-400">✓</span>}
+                    {isAnswered && !isActive && <span className="-mt-1 text-[12px] text-emerald-400">✓</span>}
                     {isFlagged && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[#111A2E] bg-amber-400" title="Flagged for review" />}
                   </button>
                 )
               })}
             </div>
-            <div className="flex items-center justify-between border-t border-slate-800/80 pt-2 text-[9px] text-slate-400">
+            <div className="flex items-center justify-between border-t border-slate-800/80 pt-2 text-[12px] text-slate-400">
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-emerald-500" />Answered</span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-rose-500" />Current</span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-amber-400" />Flagged</span>
@@ -651,15 +651,15 @@ function ListeningExam({
           </section>
 
           <section className="rounded-lg border border-slate-800 bg-[#111A2E] p-3" aria-label="Part navigation">
-            <h3 className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Listening Parts</h3>
+            <h3 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-slate-400">Listening Parts</h3>
             <div className="grid grid-cols-4 gap-1.5 md:grid-cols-2 xl:grid-cols-4">
               {(part ? [part] : [1, 2, 3, 4]).map(partNumber => {
                 const start = (partNumber - 1) * 10 + 1
                 const count = Array.from({ length: 10 }, (_, index) => answers[start + index]?.trim()).filter(Boolean).length
                 return (
                   <button key={partNumber} type="button" onClick={() => jumpToPart(partNumber)} className={`rounded-md border px-2 py-2 text-left transition ${currentPart === partNumber ? 'border-rose-500/40 bg-rose-500/10 text-rose-300' : 'border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200'}`}>
-                    <span className="block text-[10px] font-semibold">Part {partNumber}</span>
-                    <span className="mt-0.5 block font-mono text-[9px]">{count}/10</span>
+                    <span className="block text-[12px] font-semibold">Part {partNumber}</span>
+                    <span className="mt-0.5 block font-mono text-[12px]">{count}/10</span>
                   </button>
                 )
               })}
@@ -675,9 +675,9 @@ function ListeningExam({
           <div className="mx-auto max-w-4xl space-y-5">
             <div className="border-b border-slate-800 pb-5">
               <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
-                <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-300">Official Listening Test</span>
-                <span className="text-[11px] text-slate-500">Test {selectedTestNumber} · Part {currentPart}</span>
-                <span className="ml-auto font-mono text-[10px] text-slate-500">Questions {partStart}–{partEnd}</span>
+                <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[12px] font-semibold uppercase text-slate-300">Official Listening Test</span>
+                <span className="text-[12px] text-slate-500">Test {selectedTestNumber} · Part {currentPart}</span>
+                <span className="ml-auto font-mono text-[12px] text-slate-500">Questions {partStart}–{partEnd}</span>
               </div>
               <h1 className="text-xl font-black tracking-tight text-white sm:text-2xl">{partTitle}</h1>
               <p className="mt-1 text-xs text-slate-400">Listen to the recording and complete each response in this section.</p>
@@ -686,7 +686,7 @@ function ListeningExam({
             {selectedTestNumber === 2 ? (
               <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                 <div className="flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">
+                  <h2 className="text-[12px] font-extrabold uppercase tracking-wider text-rose-400">
                     {LISTENING_PARTS_2[currentPart - 1]?.title}
                   </h2>
                 </div>
@@ -699,10 +699,10 @@ function ListeningExam({
                     return (
                       <div key={q.id} id={`listening-question-${q.id}`} className={`rounded-lg border p-4 transition-colors ${currentQ === q.id ? 'border-rose-500/80 bg-[#111C30]' : 'border-slate-800/70 bg-[#090E17]/80'}`}>
                         <div className="mb-2 text-sm font-semibold text-slate-100">{q.id}. {q.prompt}</div>
-                        {q.instruction && <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-rose-300">{q.instruction}</div>}
+                        {q.instruction && <div className="mb-2 text-[12px] font-bold uppercase tracking-wider text-rose-300">{q.instruction}</div>}
                         {pair && (
                           <div className="mb-3 flex items-center gap-2 text-xs text-rose-300">
-                            <span className="font-mono text-[10px] uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 rounded">
+                            <span className="font-mono text-[12px] uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 rounded">
                               Connected Questions {pair[0]} & {pair[1]}
                             </span>
                             <span>Selected: {pairAnswers.join(', ') || '(Choose TWO)'}</span>
@@ -811,7 +811,7 @@ function ListeningExam({
                       <div className="flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
                         <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                         <div>
-                          <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Becoming a volunteer for ACE</h2>
+                          <h2 className="text-[12px] font-extrabold uppercase tracking-wider text-rose-400">Becoming a volunteer for ACE</h2>
                           <p className="mt-0.5 text-xs text-slate-400">Questions 11–13 · Choose the correct letter, A, B or C.</p>
                         </div>
                       </div>
@@ -842,7 +842,7 @@ function ListeningExam({
 
                     <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                       <div className="border-b border-slate-800/80 pb-3">
-                        <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Questions 14 and 15</h2>
+                        <h2 className="text-[12px] font-extrabold uppercase tracking-wider text-rose-400">Questions 14 and 15</h2>
                         <p className="mt-1 text-xs text-slate-400">{PART_2_PAIRED.instruction}</p>
                         <h3 className="mt-3 text-sm font-semibold text-slate-100">{PART_2_PAIRED.text}</h3>
                       </div>
@@ -873,12 +873,12 @@ function ListeningExam({
 
                     <section className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                       <div className="border-b border-slate-800/80 pb-3">
-                        <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Questions 16–20 · Matching</h2>
+                        <h2 className="text-[12px] font-extrabold uppercase tracking-wider text-rose-400">Questions 16–20 · Matching</h2>
                         <p className="mt-1 text-xs text-slate-400">What does the speaker suggest would be helpful for each of the following areas of voluntary work?</p>
                         <p className="mt-1 text-xs text-slate-400">Choose <strong className="text-slate-200">FIVE</strong> answers from the box and write the correct letter, <strong className="text-slate-200">A–G</strong>, next to Questions 16–20.</p>
                       </div>
                       <div className="rounded-lg border border-slate-800 bg-[#090E17]/80 p-3.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2">Helpful things volunteers might offer</div>
+                        <div className="text-[12px] font-bold uppercase tracking-wider text-slate-300 mb-2">Helpful things volunteers might offer</div>
                         <div className="grid gap-1.5 text-xs text-slate-300 sm:grid-cols-2">
                           {PART_2_MATCHING_BOX.map((item, index) => (
                             <div key={item}><strong className="text-rose-400 font-mono mr-1.5">{String.fromCharCode(65 + index)}</strong> {item}</div>
@@ -920,7 +920,7 @@ function ListeningExam({
                       <div className="flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
                         <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                         <div>
-                          <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Talk on jobs in fashion design</h2>
+                          <h2 className="text-[12px] font-extrabold uppercase tracking-wider text-rose-400">Talk on jobs in fashion design</h2>
                           <p className="mt-0.5 text-xs text-slate-400">Questions 21–26 · Choose the correct letter, A, B or C.</p>
                         </div>
                       </div>
@@ -956,7 +956,7 @@ function ListeningExam({
                     {PART_3_PAIRS.map(pair => (
                       <section key={pair.ids[0]} className="space-y-4 rounded-lg border border-slate-800 bg-[#0F172A] p-4 sm:p-6">
                         <div className="border-b border-slate-800/80 pb-3">
-                          <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">{pair.title}</h2>
+                          <h2 className="text-[12px] font-extrabold uppercase tracking-wider text-rose-400">{pair.title}</h2>
                           <p className="mt-1 text-xs text-slate-400">{pair.instruction}</p>
                           <h3 className="mt-3 text-sm font-semibold text-slate-100">{pair.text}</h3>
                         </div>
@@ -1106,7 +1106,7 @@ function ReadingExam({ answers, setAnswers, currentQ, setCurrentQ, timeLeft, par
           </div>
         </div>
         <div className="hidden sm:flex flex-col items-center gap-1 min-w-[200px]">
-          <div className="flex justify-between w-full font-mono text-[11px] text-graphite-mid">
+          <div className="flex justify-between w-full font-mono text-[12px] text-graphite-mid">
             <span>Answered: <strong className="text-ink">{answered}/{totalQuestions}</strong></span>
             <span>{Math.round((answered / (totalQuestions || 1)) * 100)}%</span>
           </div>
@@ -1228,7 +1228,7 @@ function ReadingExam({ answers, setAnswers, currentQ, setCurrentQ, timeLeft, par
                   <div className="font-plex text-sm font-semibold leading-6 text-ink"><span className="mr-2 font-mono">{question.id}</span>{question.prompt}</div>
                   {pair && (
                     <div className="mt-2 flex items-center gap-2 text-xs text-graphite-mid">
-                      <span className="font-mono text-[10px] uppercase tracking-wider bg-electric/10 text-accent border border-electric/30 px-2 py-0.5 rounded">
+                      <span className="font-mono text-[12px] uppercase tracking-wider bg-electric/10 text-accent border border-electric/30 px-2 py-0.5 rounded">
                         Connected Questions {pair[0]} & {pair[1]}
                       </span>
                       <span>Selected: {pairSelectedValues.join(', ') || '(Choose TWO)'}</span>
@@ -1458,7 +1458,7 @@ function WritingChart2() {
         {series.map((s, i) => (
           <g key={i} transform={`translate(${i * 105}, 0)`}>
             <rect x="0" y="-8" width="12" height="12" fill={s.color} stroke="#1e293b" />
-            <text x="16" y="2" className="fill-graphite-mid font-mono text-[9px]">{s.name}</text>
+            <text x="16" y="2" className="fill-graphite-mid font-mono text-[12px]">{s.name}</text>
           </g>
         ))}
       </g>
@@ -1528,7 +1528,7 @@ function WritingFloorPlan3() {
     <div className="mt-4 space-y-4 rounded-sm border border-divider bg-surface-2 p-4 text-xs font-plex">
       <div className="border border-divider bg-surface p-3">
         <h4 className="font-bold text-ink mb-2">Central Library 20 years ago</h4>
-        <div className="grid grid-cols-2 gap-2 text-graphite-mid text-[11px]">
+        <div className="grid grid-cols-2 gap-2 text-graphite-mid text-[12px]">
           <div className="border border-divider p-2 bg-paper">CDs, videos, computer games</div>
           <div className="border border-divider p-2 bg-paper">Children's books</div>
           <div className="border border-divider p-2 bg-paper">Adult fiction books</div>
@@ -1540,7 +1540,7 @@ function WritingFloorPlan3() {
       </div>
       <div className="border border-divider bg-surface p-3">
         <h4 className="font-bold text-ink mb-2">Central Library today</h4>
-        <div className="grid grid-cols-2 gap-2 text-graphite-mid text-[11px]">
+        <div className="grid grid-cols-2 gap-2 text-graphite-mid text-[12px]">
           <div className="border border-divider p-2 bg-paper">Lecture room</div>
           <div className="border border-divider p-2 bg-paper">Children's fiction books (Storytelling events, Sofa)</div>
           <div className="border border-divider p-2 bg-paper">Adult fiction books (Sofa)</div>
@@ -1559,7 +1559,7 @@ function WritingMetalsChart4() {
     <div className="mt-4 rounded-sm border border-divider bg-surface-2 p-4 text-xs font-plex">
       <h4 className="font-bold text-ink mb-2">Average monthly change in prices of copper, nickel and zinc (2014)</h4>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse border border-divider text-left text-[11px]">
+        <table className="w-full border-collapse border border-divider text-left text-[12px]">
           <thead>
             <tr className="bg-paper-dark">
               <th className="border border-divider p-1.5 font-semibold text-ink">Month</th>
@@ -2395,7 +2395,7 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
 
             {recordings[activePart] && !recording && (
               <div className="mt-4 border-t border-navy-light pt-3">
-                <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] uppercase text-graphite-light">
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[12px] uppercase text-graphite-light">
                   <span>Audio Playback</span>
                   <span className="text-positive">✓ Captured</span>
                 </div>
@@ -2411,18 +2411,18 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-electric-light">
                 <span>AI Live Transcript</span>
                 {recording && (
-                  <span className="flex items-center gap-1 rounded-full bg-danger/20 px-2 py-0.5 text-[10px] text-danger animate-pulse">
+                  <span className="flex items-center gap-1 rounded-full bg-danger/20 px-2 py-0.5 text-[12px] text-danger animate-pulse">
                     <span className="h-1.5 w-1.5 rounded-full bg-danger"></span>
                     Transcribing
                   </span>
                 )}
               </div>
-              <div className="font-mono text-[11px] text-graphite-light">
+              <div className="font-mono text-[12px] text-graphite-light">
                 {currentWords} words {currentWpm > 0 ? `· ${currentWpm} WPM` : ''}
               </div>
             </div>
 
-            <p className="mt-1 text-[11px] text-graphite-light font-plex">
+            <p className="mt-1 text-[12px] text-graphite-light font-plex">
               {speechSupported
                 ? 'Your voice is transcribed automatically into text for Puku AI evaluation.'
                 : 'Microphone speech recognition is not supported in this browser. You can type or review your answer below:'}
@@ -2442,7 +2442,7 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
               </div>
             )}
 
-            <div className="mt-3 flex items-center justify-between text-[11px] text-graphite-light font-plex">
+            <div className="mt-3 flex items-center justify-between text-[12px] text-graphite-light font-plex">
               <span className="text-graphite-mid">Part {activePart} of 3</span>
               <label className="cursor-pointer text-electric-light hover:text-white hover:underline">
                 <span>Upload audio file</span>
@@ -3085,7 +3085,7 @@ export default function PracticeTest() {
                     <div className={`flex h-20 w-24 flex-col items-center justify-center rounded border border-divider bg-surface-2 shadow-inner font-mono text-4xl font-extrabold ${speakingEval.overallBand >= 7.5 ? 'text-positive' : speakingEval.overallBand >= 6.0 ? 'text-accent' : speakingEval.overallBand >= 4.0 ? 'text-caution' : 'text-danger'
                       }`}>
                       {speakingEval.overallBand.toFixed(1)}
-                      <span className="font-mono text-[10px] uppercase font-normal text-graphite-mid">Overall Band</span>
+                      <span className="font-mono text-[12px] uppercase font-normal text-graphite-mid">Overall Band</span>
                     </div>
                   </div>
                 </div>
@@ -3093,19 +3093,19 @@ export default function PracticeTest() {
                 {/* Metrics bar */}
                 <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <div className="border border-divider bg-surface-2 p-3.5 rounded">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-light">Evaluation Engine</div>
+                    <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Evaluation Engine</div>
                     <div className="mt-1 font-plex text-xs font-bold text-ink truncate">{speakingEval.source}</div>
                   </div>
                   <div className="border border-divider bg-surface-2 p-3.5 rounded">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-light">Speech Pace</div>
+                    <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Speech Pace</div>
                     <div className="mt-1 font-mono text-base font-bold text-ink">{speakingEval.wpm} <span className="text-xs font-normal text-graphite-mid">WPM</span></div>
                   </div>
                   <div className="border border-divider bg-surface-2 p-3.5 rounded">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-light">Assessment Date</div>
+                    <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Assessment Date</div>
                     <div className="mt-1 font-plex text-xs font-bold text-ink">{new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</div>
                   </div>
                   <div className="border border-divider bg-surface-2 p-3.5 rounded">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-light">Status</div>
+                    <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Status</div>
                     <div className="mt-1 font-plex text-xs font-bold text-positive flex items-center gap-1.5">
                       <span className="h-2 w-2 rounded-full bg-positive"></span>
                       Verified &amp; Saved
@@ -3154,7 +3154,7 @@ export default function PracticeTest() {
                         <div>
                           <span className="font-mono text-xs text-accent font-semibold mr-2">{item.acronym}</span>
                           <span className="font-plex text-sm font-bold text-ink">{item.title}</span>
-                          <div className="font-plex text-[11px] text-graphite-mid">{item.desc}</div>
+                          <div className="font-plex text-[12px] text-graphite-mid">{item.desc}</div>
                         </div>
                         <div className={`font-mono text-2xl font-bold px-3 py-1 rounded bg-surface-2 border border-divider ${item.crit.band >= 7.5 ? 'text-positive' : item.crit.band >= 6.0 ? 'text-accent' : item.crit.band >= 4.0 ? 'text-caution' : 'text-danger'
                           }`}>
@@ -3210,12 +3210,12 @@ export default function PracticeTest() {
                     {speakingEval.sampleUpgrades.map((item, idx) => (
                       <div key={idx} className="border border-divider bg-surface-2 p-3.5 rounded text-xs font-plex">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[10px] uppercase text-graphite-mid">Original:</span>
+                          <span className="font-mono text-[12px] uppercase text-graphite-mid">Original:</span>
                           <span className="italic text-ink line-through opacity-80">&ldquo;{item.original}&rdquo;</span>
-                          <span className="font-mono text-[10px] uppercase text-positive font-bold ml-2">Band 8+ Alternative:</span>
+                          <span className="font-mono text-[12px] uppercase text-positive font-bold ml-2">Band 8+ Alternative:</span>
                           <span className="font-semibold text-positive">&ldquo;{item.improved}&rdquo;</span>
                         </div>
-                        <div className="mt-1.5 text-graphite-mid text-[11px]">
+                        <div className="mt-1.5 text-graphite-mid text-[12px]">
                           <strong>Why:</strong> {item.reason}
                         </div>
                       </div>
@@ -3347,7 +3347,7 @@ export default function PracticeTest() {
                             ['Grammar', evaluation.gra],
                           ].map(([label, score]) => (
                             <div key={label} className="border border-divider bg-surface p-3">
-                              <div className="font-mono text-[10px] uppercase leading-4 text-graphite-light">{label}</div>
+                              <div className="font-mono text-[12px] uppercase leading-4 text-graphite-light">{label}</div>
                               <div className="mt-1 font-mono text-lg font-bold text-accent-2">{Number(score).toFixed(1)}</div>
                             </div>
                           ))}
@@ -3604,7 +3604,7 @@ export default function PracticeTest() {
                         className={`rounded-sm border p-3 ${item.correct ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'
                           }`}
                       >
-                        <div className="font-mono text-[11px] uppercase tracking-wider text-graphite-light">Your Response</div>
+                        <div className="font-mono text-[12px] uppercase tracking-wider text-graphite-light">Your Response</div>
                         <div
                           className={`mt-1 font-mono text-sm font-bold ${item.correct ? 'text-emerald-800' : 'text-rose-600'
                             }`}
@@ -3614,7 +3614,7 @@ export default function PracticeTest() {
                       </div>
 
                       <div className="rounded-sm border border-emerald-300 bg-emerald-50/50 p-3">
-                        <div className="font-mono text-[11px] uppercase tracking-wider text-emerald-800">Correct Answer</div>
+                        <div className="font-mono text-[12px] uppercase tracking-wider text-emerald-800">Correct Answer</div>
                         <div className="mt-1 font-mono text-sm font-bold text-emerald-800">
                           {item.accepted.join(' / ')}
                         </div>
@@ -3917,7 +3917,7 @@ export default function PracticeTest() {
                       )}
                     </button>
                     {soundTestError && (
-                      <p className="mt-1.5 text-[11px] leading-tight text-danger font-plex">
+                      <p className="mt-1.5 text-[12px] leading-tight text-danger font-plex">
                         <Icon name="alert" /> Audio stream could not play. Sign in to Microsoft 365 in this browser, or upload the MP3 file below.
                       </p>
                     )}

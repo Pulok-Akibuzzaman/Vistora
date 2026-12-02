@@ -1015,7 +1015,7 @@ export default function DocGenerator() {
                 key={sf}
                 type="button"
                 onClick={() => setSubfieldFilter(sf)}
-                className={`mono text-[11px] px-3 py-1.5 rounded border transition-colors cursor-pointer ${subfieldFilter === sf
+                className={`mono text-[12px] px-3 py-1.5 rounded border transition-colors cursor-pointer ${subfieldFilter === sf
                     ? 'border-line-ink bg-navy text-white font-bold'
                     : 'border-divider bg-surface text-graphite hover:border-line-strong'
                   }`}
@@ -1046,14 +1046,14 @@ export default function DocGenerator() {
                     style={{ borderRadius: 4 }}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="mono text-[9px] px-2 py-0.5 bg-surface-2 border border-divider text-accent font-bold rounded">
+                      <span className="mono text-[12px] px-2 py-0.5 bg-surface-2 border border-divider text-accent font-bold rounded">
                         {tpl.tag}
                       </span>
-                      <span className="mono text-[10px] text-subtle">{tpl.track}</span>
+                      <span className="mono text-[12px] text-subtle">{tpl.track}</span>
                     </div>
                     <div className="text-sm font-bold text-ink plex leading-snug">{tpl.title}</div>
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-muted line-clamp-2">{tpl.summary}</p>
-                    <div className="mt-2.5 flex items-center justify-between text-[10px] mono text-subtle">
+                    <p className="mt-1.5 text-[12px] leading-relaxed text-muted line-clamp-2">{tpl.summary}</p>
+                    <div className="mt-2.5 flex items-center justify-between text-[12px] mono text-subtle">
                       <span>{tpl.subfield}</span>
                       <span>{tpl.targetLength}</span>
                     </div>
@@ -1067,10 +1067,10 @@ export default function DocGenerator() {
               <div className="px-5 py-4 border-b border-divider-soft flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="mono text-[9px] px-2 py-0.5 bg-electric-dim text-accent-strong font-bold rounded">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-electric-dim text-accent-strong font-bold rounded">
                       {selectedTemplate.track.toUpperCase()}
                     </span>
-                    <span className="mono text-[10px] text-subtle">{selectedTemplate.targetLength}</span>
+                    <span className="mono text-[12px] text-subtle">{selectedTemplate.targetLength}</span>
                   </div>
                   <h3 className="text-base font-bold text-ink plex">{selectedTemplate.title}</h3>
                 </div>
@@ -1078,28 +1078,28 @@ export default function DocGenerator() {
                   <button
                     type="button"
                     onClick={() => handleUseTemplateInForm(selectedTemplate)}
-                    className="mono text-[10px] text-white bg-[#DC2626] px-3 py-1.5 hover:bg-[#B91C1C] transition-colors rounded cursor-pointer inline-flex items-center gap-1"
+                    className="mono text-[12px] text-white bg-[#DC2626] px-3 py-1.5 hover:bg-[#B91C1C] transition-colors rounded cursor-pointer inline-flex items-center gap-1"
                   >
                     <Icon name="zap" /> Customize with AI Form
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoadTemplateDraft(selectedTemplate)}
-                    className="mono text-[10px] text-white bg-navy px-3 py-1.5 hover:bg-navy-mid transition-colors rounded cursor-pointer inline-flex items-center gap-1"
+                    className="mono text-[12px] text-white bg-navy px-3 py-1.5 hover:bg-navy-mid transition-colors rounded cursor-pointer inline-flex items-center gap-1"
                   >
                     <Icon name="pen" /> Open Draft in Editor
                   </button>
                   <button
                     type="button"
                     onClick={() => copyTemplateText(selectedTemplate.templateText)}
-                    className="mono text-[10px] text-muted border border-divider px-3 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded cursor-pointer"
+                    className="mono text-[12px] text-muted border border-divider px-3 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded cursor-pointer"
                   >
                     {templateCopied ? '✓ Copied!' : 'Copy Template'}
                   </button>
                   <button
                     type="button"
                     onClick={() => printFormattedDocument(selectedTemplate.templateText, selectedTemplate.title, 'sop')}
-                    className="mono text-[10px] text-muted border border-divider px-3 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded cursor-pointer inline-flex items-center gap-1"
+                    className="mono text-[12px] text-muted border border-divider px-3 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded cursor-pointer inline-flex items-center gap-1"
                   >
                     <Icon name="printer" /> Print / PDF
                   </button>
@@ -1114,10 +1114,10 @@ export default function DocGenerator() {
                     {selectedTemplate.structure.map(sec => (
                       <div key={sec.step} className="border border-divider bg-surface p-3.5 rounded">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="mono text-[10px] font-bold text-accent">{sec.step}</span>
+                          <span className="mono text-[12px] font-bold text-accent">{sec.step}</span>
                           <span className="text-xs font-bold text-ink plex">{sec.heading}</span>
                         </div>
-                        <p className="text-[11px] leading-relaxed text-graphite-mid">{sec.guidance}</p>
+                        <p className="text-[12px] leading-relaxed text-graphite-mid">{sec.guidance}</p>
                       </div>
                     ))}
                   </div>
@@ -1141,10 +1141,10 @@ export default function DocGenerator() {
                 {/* Full Template Text */}
                 <div className="bg-surface border border-divider rounded p-5 sm:p-6 shadow-xs">
                   <div className="flex items-center justify-between border-b border-divider-soft pb-3 mb-4">
-                    <span className="mono text-[10px] text-subtle tracking-widest">
+                    <span className="mono text-[12px] text-subtle tracking-widest">
                       FILLABLE SOP TEMPLATE (REPLACE [BRACKETED] SECTIONS)
                     </span>
-                    <span className="mono text-[10px] text-accent">PLAIN-TEXT READY</span>
+                    <span className="mono text-[12px] text-accent">PLAIN-TEXT READY</span>
                   </div>
                   <pre className="whitespace-pre-wrap text-[12.5px] leading-[1.85] text-graphite font-sans">
                     {selectedTemplate.templateText}
@@ -1170,14 +1170,14 @@ export default function DocGenerator() {
                   type="button"
                   onClick={refreshSavedDocs}
                   disabled={loadingSavedDocs}
-                  className="mono text-[10px] border border-divider bg-surface-2 px-3 py-2 text-ink hover:border-line-strong rounded cursor-pointer disabled:opacity-50"
+                  className="mono text-[12px] border border-divider bg-surface-2 px-3 py-2 text-ink hover:border-line-strong rounded cursor-pointer disabled:opacity-50"
                 >
                   {loadingSavedDocs ? 'Refreshing...' : '↻ Refresh List'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('generator')}
-                  className="mono text-[10px] bg-electric text-white px-3 py-2 font-bold rounded hover:bg-[#B91C1C] cursor-pointer"
+                  className="mono text-[12px] bg-electric text-white px-3 py-2 font-bold rounded hover:bg-[#B91C1C] cursor-pointer"
                 >
                   + Create New Document
                 </button>
@@ -1195,7 +1195,7 @@ export default function DocGenerator() {
                     key={filterKey}
                     type="button"
                     onClick={() => setSavedFilter(filterKey)}
-                    className={`mono text-[10px] px-3 py-1.5 rounded border transition-colors cursor-pointer ${savedFilter === filterKey
+                    className={`mono text-[12px] px-3 py-1.5 rounded border transition-colors cursor-pointer ${savedFilter === filterKey
                         ? 'bg-navy text-white border-navy font-bold'
                         : 'bg-paper text-graphite border-divider hover:border-line-strong'
                       }`}
@@ -1236,7 +1236,7 @@ export default function DocGenerator() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('generator')}
-                    className="mono text-[11px] bg-[#DC2626] text-white px-4 py-2 rounded font-semibold hover:bg-[#B91C1C] cursor-pointer"
+                    className="mono text-[12px] bg-[#DC2626] text-white px-4 py-2 rounded font-semibold hover:bg-[#B91C1C] cursor-pointer"
                   >
                     Go to Document Generator
                   </button>
@@ -1267,26 +1267,26 @@ export default function DocGenerator() {
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="mono text-[9px] px-2 py-0.5 rounded bg-surface-2 border border-divider text-ink font-bold uppercase">
+                            <span className="mono text-[12px] px-2 py-0.5 rounded bg-surface-2 border border-divider text-ink font-bold uppercase">
                               {typeLabel}
                             </span>
                             {saved.syncedToSupabase ? (
-                              <span className="mono text-[9px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold inline-flex items-center gap-1">
+                              <span className="mono text-[12px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold inline-flex items-center gap-1">
                                 <Icon name="check-circle" /> SUPABASE SYNCED
                               </span>
                             ) : (
-                              <span className="mono text-[9px] px-2 py-0.5 rounded bg-warning-soft border border-[#D97706] text-caution-strong font-bold">
+                              <span className="mono text-[12px] px-2 py-0.5 rounded bg-warning-soft border border-[#D97706] text-caution-strong font-bold">
                                 LOCAL DRAFT
                               </span>
                             )}
                           </div>
-                          <span className="mono text-[10px] text-subtle">{wordCount} words</span>
+                          <span className="mono text-[12px] text-subtle">{wordCount} words</span>
                         </div>
 
                         <h3 className="text-base font-bold text-ink plex leading-snug mb-1">
                           {saved.title}
                         </h3>
-                        <div className="mono text-[10px] text-subtle mb-3">
+                        <div className="mono text-[12px] text-subtle mb-3">
                           Updated {updatedLabel}
                         </div>
 
@@ -1300,14 +1300,14 @@ export default function DocGenerator() {
                           <button
                             type="button"
                             onClick={() => handleOpenSavedDoc(saved)}
-                            className="mono text-[10px] bg-navy text-white px-3 py-1.5 rounded hover:bg-navy-mid transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                            className="mono text-[12px] bg-navy text-white px-3 py-1.5 rounded hover:bg-navy-mid transition-colors cursor-pointer inline-flex items-center gap-1.5"
                           >
                             <Icon name="pen" /> Open &amp; Edit
                           </button>
                           <button
                             type="button"
                             onClick={() => printFormattedDocument(saved.content, saved.title, saved.docType)}
-                            className="mono text-[10px] border border-divider text-muted px-2.5 py-1.5 rounded hover:border-line-strong hover:text-ink transition-colors cursor-pointer inline-flex items-center gap-1"
+                            className="mono text-[12px] border border-divider text-muted px-2.5 py-1.5 rounded hover:border-line-strong hover:text-ink transition-colors cursor-pointer inline-flex items-center gap-1"
                           >
                             <Icon name="printer" /> Print / PDF
                           </button>
@@ -1316,7 +1316,7 @@ export default function DocGenerator() {
                               type="button"
                               onClick={() => handleSyncSavedDoc(saved)}
                               disabled={syncingDocId === saved.id}
-                              className="mono text-[10px] bg-electric text-white px-2.5 py-1.5 rounded hover:bg-[#B91C1C] transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-50"
+                              className="mono text-[12px] bg-electric text-white px-2.5 py-1.5 rounded hover:bg-[#B91C1C] transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-50"
                             >
                               <Icon name="upload" /> {syncingDocId === saved.id ? 'Syncing...' : 'Sync to Supabase'}
                             </button>
@@ -1326,7 +1326,7 @@ export default function DocGenerator() {
                           type="button"
                           onClick={() => handleDeleteSavedDoc(saved.id)}
                           disabled={deletingDocId === saved.id}
-                          className="mono text-[10px] text-accent border border-divider px-2.5 py-1.5 rounded hover:bg-electric-soft transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-50"
+                          className="mono text-[12px] text-accent border border-divider px-2.5 py-1.5 rounded hover:bg-electric-soft transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-50"
                         >
                           <Icon name="trash" /> {deletingDocId === saved.id ? 'Deleting...' : 'Delete'}
                         </button>
@@ -1350,7 +1350,7 @@ export default function DocGenerator() {
               <button
                 type="button"
                 onClick={() => setActiveTab('sop-templates')}
-                className="mono text-[11px] text-accent hover:underline font-semibold cursor-pointer inline-flex items-center gap-1"
+                className="mono text-[12px] text-accent hover:underline font-semibold cursor-pointer inline-flex items-center gap-1"
               >
                 <Icon name="books" /> Browse CS-SOP Templates →
               </button>
@@ -1397,7 +1397,7 @@ export default function DocGenerator() {
                 <div className="mt-4 text-xs leading-5 text-subtle">
                   {d.desc}
                 </div>
-                <div className={`mt-auto pt-5 text-[11px] font-semibold transition-colors ${docType === d.id ? 'text-accent' : 'text-muted group-hover:text-accent'
+                <div className={`mt-auto pt-5 text-[12px] font-semibold transition-colors ${docType === d.id ? 'text-accent' : 'text-muted group-hover:text-accent'
                   }`}>
                   {docType === d.id ? 'Selected' : 'Use this template'} <span aria-hidden="true">→</span>
                 </div>
@@ -1413,12 +1413,12 @@ export default function DocGenerator() {
                   <span className="w-1 h-4 bg-[#DC2626]" style={{ borderRadius: 1 }} />
                   <span className="text-sm font-semibold text-ink plex">Input Your Details</span>
                 </div>
-                <span className="mono text-[9px] text-muted border border-divider px-2 py-0.5 rounded">CUSTOMIZE</span>
+                <span className="mono text-[12px] text-muted border border-divider px-2 py-0.5 rounded">CUSTOMIZE</span>
               </div>
               <div className="p-5 space-y-4">
                 {fields.map(f => (
                   <div key={f.key}>
-                    <label className="mono text-[10px] text-subtle tracking-widest block mb-1.5">{f.label.toUpperCase()}</label>
+                    <label className="mono text-[12px] text-subtle tracking-widest block mb-1.5">{f.label.toUpperCase()}</label>
                     {f.type === 'textarea' ? (
                       <textarea
                         value={form[f.key] || ''}
@@ -1471,7 +1471,7 @@ export default function DocGenerator() {
                     <><Icon name="zap" /> Generate Document</>
                   )}
                 </button>
-                <p className="text-[10px] leading-relaxed text-subtle">
+                <p className="text-[12px] leading-relaxed text-subtle">
                   Complete your details above, then click Generate to create your customized {DOC_TYPES.find(d => d.id === docType)?.label}.
                 </p>
               </div>
@@ -1484,22 +1484,22 @@ export default function DocGenerator() {
                   <span className="w-1 h-4 bg-[#BE123C]" style={{ borderRadius: 1 }} />
                   <span className="text-sm font-semibold text-ink plex">Document Preview</span>
                   {isGenerated ? (
-                    <span className="mono text-[9px] px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-bold">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-bold">
                       ● GENERATED
                     </span>
                   ) : isFormProperlyFilled ? (
-                    <span className="mono text-[9px] px-2 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 rounded font-semibold">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 rounded font-semibold">
                       READY TO GENERATE
                     </span>
                   ) : (
-                    <span className="mono text-[9px] px-2 py-0.5 bg-surface-2 text-muted border border-divider rounded">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-surface-2 text-muted border border-divider rounded">
                       AWAITING INPUT
                     </span>
                   )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mono text-[9px] px-2 py-1 bg-surface-2 text-ink border border-divider rounded">
+                  <span className="mono text-[12px] px-2 py-1 bg-surface-2 text-ink border border-divider rounded">
                     <Icon name="zap" /> {isGenerated ? docSource : 'AWAITING GENERATION'}
                   </span>
                   {isGenerated && (
@@ -1507,7 +1507,7 @@ export default function DocGenerator() {
                       type="button"
                       onClick={cleanSymbolsNow}
                       title="Strip asterisks, hashes, and markdown artifacts"
-                      className="mono text-[10px] text-muted border border-divider px-2.5 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded cursor-pointer"
+                      className="mono text-[12px] text-muted border border-divider px-2.5 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded cursor-pointer"
                     >
                       Clean Symbols
                     </button>
@@ -1517,7 +1517,7 @@ export default function DocGenerator() {
                     onClick={() => handleSaveToDatabase(false)}
                     disabled={!isGenerated || !generatedText.trim() || savingDoc}
                     title="Save or update this document in Supabase database"
-                    className="mono text-[10px] text-white bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1.5 font-semibold"
+                    className="mono text-[12px] text-white bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1.5 font-semibold"
                   >
                     <Icon name="save" /> {savingDoc ? 'Saving...' : currentDocId ? 'Save Changes' : 'Save to Database'}
                   </button>
@@ -1527,7 +1527,7 @@ export default function DocGenerator() {
                       onClick={() => handleSaveToDatabase(true)}
                       disabled={!generatedText.trim() || savingDoc}
                       title="Save as a separate copy in Supabase"
-                      className="mono text-[10px] text-muted border border-divider px-2.5 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                      className="mono text-[12px] text-muted border border-divider px-2.5 py-1.5 hover:border-line-strong hover:text-ink transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
                       Save Copy
                     </button>
@@ -1536,7 +1536,7 @@ export default function DocGenerator() {
                     type="button"
                     onClick={copyDocument}
                     disabled={!isGenerated || !generatedText.trim()}
-                    className="mono text-[10px] text-muted border border-divider px-3 py-1.5 hover:border-line-strong transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="mono text-[12px] text-muted border border-divider px-3 py-1.5 hover:border-line-strong transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {copied ? '✓ Copied!' : 'Copy Text'}
                   </button>
@@ -1544,7 +1544,7 @@ export default function DocGenerator() {
                     type="button"
                     onClick={downloadTxt}
                     disabled={!isGenerated || !generatedText.trim()}
-                    className="mono text-[10px] text-white bg-[#DC2626] px-3 py-1.5 hover:bg-[#B91C1C] transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="mono text-[12px] text-white bg-[#DC2626] px-3 py-1.5 hover:bg-[#B91C1C] transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Download .txt
                   </button>
@@ -1553,7 +1553,7 @@ export default function DocGenerator() {
                     onClick={handlePrintPdf}
                     disabled={!isGenerated || !generatedText.trim()}
                     title="Format and print or save document as PDF"
-                    className="mono text-[10px] text-white bg-navy px-3 py-1.5 hover:bg-navy-mid transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="mono text-[12px] text-white bg-navy px-3 py-1.5 hover:bg-navy-mid transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Print / PDF
                   </button>
@@ -1562,13 +1562,13 @@ export default function DocGenerator() {
 
               <div className="flex-1 overflow-y-auto p-6 sm:p-8 bg-paper">
                 {error && (
-                  <div className="mb-4 border-l-2 border-[#D97706] bg-warning-soft p-3 text-[11px] leading-relaxed text-caution-strong no-print">
+                  <div className="mb-4 border-l-2 border-[#D97706] bg-warning-soft p-3 text-[12px] leading-relaxed text-caution-strong no-print">
                     {error}
                   </div>
                 )}
                 {saveStatus && (
                   <div
-                    className={`mb-4 border-l-2 p-3 text-[11px] leading-relaxed flex flex-wrap items-center justify-between gap-2 no-print ${saveStatus.type === 'cloud'
+                    className={`mb-4 border-l-2 p-3 text-[12px] leading-relaxed flex flex-wrap items-center justify-between gap-2 no-print ${saveStatus.type === 'cloud'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
                         : saveStatus.type === 'error'
                           ? 'border-[#DC2626] bg-electric-soft text-accent'
@@ -1582,7 +1582,7 @@ export default function DocGenerator() {
                         setActiveTab('saved')
                         refreshSavedDocs()
                       }}
-                      className="mono text-[10px] underline font-semibold cursor-pointer"
+                      className="mono text-[12px] underline font-semibold cursor-pointer"
                     >
                       View Saved ({savedDocs.length}) →
                     </button>
@@ -1605,7 +1605,7 @@ export default function DocGenerator() {
                       <button
                         type="button"
                         onClick={handleStartBlankDraft}
-                        className="mono text-[10px] text-muted border border-divider px-3 py-1.5 rounded hover:border-line-strong hover:text-ink transition-colors cursor-pointer"
+                        className="mono text-[12px] text-muted border border-divider px-3 py-1.5 rounded hover:border-line-strong hover:text-ink transition-colors cursor-pointer"
                       >
                         Or Write / Paste {DOC_TYPES.find(d => d.id === docType)?.label} Manually →
                       </button>
@@ -1615,7 +1615,7 @@ export default function DocGenerator() {
                       <div className="mb-4 pb-3 border-b border-divider-soft flex flex-col sm:flex-row sm:items-center gap-2 no-print">
                         <label
                           htmlFor="doc-title-input"
-                          className="mono text-[10px] text-subtle tracking-widest uppercase shrink-0"
+                          className="mono text-[12px] text-subtle tracking-widest uppercase shrink-0"
                         >
                           Document Title
                         </label>

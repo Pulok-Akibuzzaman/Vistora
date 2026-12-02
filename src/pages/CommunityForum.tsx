@@ -233,7 +233,7 @@ export default function CommunityForum() {
       <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-8">
         <button
           onClick={() => setActiveThreadId(null)}
-          className="mono text-[11px] text-accent hover:underline mb-4 flex items-center gap-1 font-semibold cursor-pointer"
+          className="mono text-[12px] text-accent hover:underline mb-4 flex items-center gap-1 font-semibold cursor-pointer"
         >
           ← Back to Forum Discussions
         </button>
@@ -241,7 +241,7 @@ export default function CommunityForum() {
         <div className="bg-surface border border-divider p-6 mb-4 shadow-xs" style={{ borderRadius: 4 }}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="mono text-[9px] px-2 py-0.5 bg-electric-dim text-accent-strong font-bold" style={{ borderRadius: 2 }}>
+              <span className="mono text-[12px] px-2 py-0.5 bg-electric-dim text-accent-strong font-bold" style={{ borderRadius: 2 }}>
                 {activeThread.category.toUpperCase()}
               </span>
               {(() => {
@@ -251,21 +251,21 @@ export default function CommunityForum() {
 
                 if (isAdminPinned) {
                   return (
-                    <span className="mono text-[9px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
                       ADMIN PINNED <Icon name="pin" />
                     </span>
                   )
                 }
                 if (isTopVoted) {
                   return (
-                    <span className="mono text-[9px] px-2 py-0.5 bg-rose-50 text-rose-800 border border-rose-200 rounded font-bold">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-rose-50 text-rose-800 border border-rose-200 rounded font-bold">
                       TOP VOTED <Icon name="pin" />
                     </span>
                   )
                 }
                 if (activeThread.pinned) {
                   return (
-                    <span className="mono text-[9px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
                       PINNED <Icon name="pin" />
                     </span>
                   )
@@ -273,7 +273,7 @@ export default function CommunityForum() {
                 return null
               })()}
               {activeThread.solved && (
-                <span className="mono text-[9px] px-2 py-0.5 bg-success-soft text-positive-strong font-bold" style={{ borderRadius: 2 }}>
+                <span className="mono text-[12px] px-2 py-0.5 bg-success-soft text-positive-strong font-bold" style={{ borderRadius: 2 }}>
                   SOLVED ✓
                 </span>
               )}
@@ -281,7 +281,7 @@ export default function CommunityForum() {
                 <button
                   type="button"
                   onClick={e => handleTogglePin(activeThread.id, e)}
-                  className={`mono text-[10px] px-2.5 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer border ${
+                  className={`mono text-[12px] px-2.5 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer border ${
                     activeThread.adminPinned || activeThread.pinned
                       ? 'bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200'
                       : 'text-amber-800 bg-amber-50 border-amber-200 hover:bg-amber-100'
@@ -295,7 +295,7 @@ export default function CommunityForum() {
                 <button
                   type="button"
                   onClick={e => handleDeleteThread(activeThread.id, e)}
-                  className="mono text-[10px] text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-300 px-2.5 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer shadow-xs ml-1"
+                  className="mono text-[12px] text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-300 px-2.5 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer shadow-xs ml-1"
                   title={user?.role?.toLowerCase() === 'admin' ? 'Admin: Delete this thread' : 'Delete your thread'}
                 >
                   <Icon name="trash" /> Delete Thread
@@ -344,7 +344,7 @@ export default function CommunityForum() {
             </div>
             <div>
               <span className="text-sm font-medium text-ink plex">{activeThread.author}</span>
-              <span className="mono text-[10px] text-subtle ml-2">
+              <span className="mono text-[12px] text-subtle ml-2">
                 {activeThread.country} · {activeThread.time}
               </span>
             </div>
@@ -354,7 +354,7 @@ export default function CommunityForum() {
           </p>
           <div className="flex items-center gap-2 mt-4">
             {activeThread.tags?.map(t => (
-              <span key={t} className="mono text-[10px] text-muted border border-divider px-2 py-0.5" style={{ borderRadius: 2 }}>
+              <span key={t} className="mono text-[12px] text-muted border border-divider px-2 py-0.5" style={{ borderRadius: 2 }}>
                 #{t}
               </span>
             ))}
@@ -378,11 +378,11 @@ export default function CommunityForum() {
                 <div key={rep.id} className="p-5 flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 bg-violet-dim flex items-center justify-center text-accent-2 text-[9px] font-bold" style={{ borderRadius: 3 }}>
+                      <div className="w-6 h-6 bg-violet-dim flex items-center justify-center text-accent-2 text-[12px] font-bold" style={{ borderRadius: 3 }}>
                         {rep.avatar}
                       </div>
                       <span className="text-xs font-medium text-ink plex">{rep.author}</span>
-                      <span className="mono text-[10px] text-subtle">{rep.time}</span>
+                      <span className="mono text-[12px] text-subtle">{rep.time}</span>
                     </div>
                     <p className="text-[12px] text-graphite leading-relaxed whitespace-pre-line">
                       {rep.content}
@@ -392,7 +392,7 @@ export default function CommunityForum() {
                     <button
                       type="button"
                       onClick={() => handleDeleteReply(activeThread.id, rep.id)}
-                      className="mono text-[10px] text-rose-600 hover:text-rose-800 hover:bg-rose-50 border border-rose-200 px-2 py-0.5 rounded transition-colors cursor-pointer flex-shrink-0 flex items-center gap-1"
+                      className="mono text-[12px] text-rose-600 hover:text-rose-800 hover:bg-rose-50 border border-rose-200 px-2 py-0.5 rounded transition-colors cursor-pointer flex-shrink-0 flex items-center gap-1"
                       title={user?.role?.toLowerCase() === 'admin' ? 'Admin: Delete this reply' : 'Delete your reply'}
                     >
                       <Icon name="trash" /> Delete
@@ -418,7 +418,7 @@ export default function CommunityForum() {
               required
             />
             <div className="flex justify-between items-center mt-2">
-              <span className="text-[10px] text-graphite-light font-mono">
+              <span className="text-[12px] text-graphite-light font-mono">
                 Replying publicly as <strong>{user?.name || 'Student Candidate'}</strong>
               </span>
               <button
@@ -509,7 +509,7 @@ export default function CommunityForum() {
                 />
               </div>
               <div className="flex justify-between items-center pt-3 border-t border-divider">
-                <span className="text-[11px] text-graphite-light font-mono">
+                <span className="text-[12px] text-graphite-light font-mono">
                   Posting as <strong>{user?.name || 'Student Candidate'}</strong>
                 </span>
                 <div className="flex gap-2">
@@ -549,7 +549,7 @@ export default function CommunityForum() {
             <button
               key={cat}
               onClick={() => setActiveCat(cat)}
-              className={`mono text-[11px] px-3 py-1.5 rounded border transition-colors cursor-pointer ${
+              className={`mono text-[12px] px-3 py-1.5 rounded border transition-colors cursor-pointer ${
                 activeCat === cat
                   ? 'border-line-ink bg-navy text-white font-bold'
                   : 'border-divider bg-surface text-graphite hover:border-slate-400'
@@ -574,7 +574,7 @@ export default function CommunityForum() {
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="mono text-[9px] px-2 py-0.5 bg-electric-dim text-accent-strong font-bold rounded">
+                    <span className="mono text-[12px] px-2 py-0.5 bg-electric-dim text-accent-strong font-bold rounded">
                       {thread.category}
                     </span>
                     {(() => {
@@ -584,21 +584,21 @@ export default function CommunityForum() {
 
                       if (isAdminPinned) {
                         return (
-                          <span className="mono text-[9px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
+                          <span className="mono text-[12px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
                             ADMIN PINNED <Icon name="pin" />
                           </span>
                         )
                       }
                       if (isTopVoted) {
                         return (
-                          <span className="mono text-[9px] px-2 py-0.5 bg-rose-50 text-rose-800 border border-rose-200 rounded font-bold">
+                          <span className="mono text-[12px] px-2 py-0.5 bg-rose-50 text-rose-800 border border-rose-200 rounded font-bold">
                             TOP VOTED <Icon name="pin" />
                           </span>
                         )
                       }
                       if (thread.pinned) {
                         return (
-                          <span className="mono text-[9px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
+                          <span className="mono text-[12px] px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-bold">
                             PINNED <Icon name="pin" />
                           </span>
                         )
@@ -606,7 +606,7 @@ export default function CommunityForum() {
                       return null
                     })()}
                     {thread.solved && (
-                      <span className="mono text-[9px] px-2 py-0.5 bg-emerald-50 text-emerald-800 rounded">
+                      <span className="mono text-[12px] px-2 py-0.5 bg-emerald-50 text-emerald-800 rounded">
                         SOLVED ✓
                       </span>
                     )}
@@ -618,11 +618,11 @@ export default function CommunityForum() {
                     {thread.preview || thread.content}
                   </p>
                   <div className="flex items-center gap-3 mt-3 flex-wrap">
-                    <span className="text-[11px] text-graphite font-medium">{thread.author}</span>
-                    <span className="mono text-[10px] text-subtle">{thread.time}</span>
+                    <span className="text-[12px] text-graphite font-medium">{thread.author}</span>
+                    <span className="mono text-[12px] text-subtle">{thread.time}</span>
                     <div className="flex items-center gap-1 ml-auto sm:ml-0">
                       {thread.tags?.map(t => (
-                        <span key={t} className="mono text-[9px] text-muted bg-surface-2 border border-divider px-1.5 py-0.5 rounded">
+                        <span key={t} className="mono text-[12px] text-muted bg-surface-2 border border-divider px-1.5 py-0.5 rounded">
                           #{t}
                         </span>
                       ))}
@@ -631,7 +631,7 @@ export default function CommunityForum() {
                       <button
                         type="button"
                         onClick={e => handleTogglePin(thread.id, e)}
-                        className={`mono text-[10px] px-2 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer border ml-auto sm:ml-2 shadow-xs ${
+                        className={`mono text-[12px] px-2 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer border ml-auto sm:ml-2 shadow-xs ${
                           thread.adminPinned || thread.pinned
                             ? 'bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200'
                             : 'text-amber-800 bg-amber-50 border-amber-200 hover:bg-amber-100'
@@ -645,7 +645,7 @@ export default function CommunityForum() {
                       <button
                         type="button"
                         onClick={e => handleDeleteThread(thread.id, e)}
-                        className="mono text-[10px] text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-300 px-2 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer ml-auto sm:ml-2 shadow-xs"
+                        className="mono text-[12px] text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-300 px-2 py-0.5 rounded transition-all flex items-center gap-1 font-semibold cursor-pointer ml-auto sm:ml-2 shadow-xs"
                         title={user?.role?.toLowerCase() === 'admin' ? 'Admin: Delete this thread' : 'Delete your thread'}
                       >
                         <Icon name="trash" /> Delete

@@ -70,7 +70,7 @@ export default function ExamDates() {
       <div className="border-b border-divider pb-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="label-tag">OFFICIAL EXAM REGISTRATION · BANGLADESH</div>
-          <div className="flex items-center gap-2 rounded-full border border-divider bg-surface px-3 py-1 font-mono text-[11px] text-positive">
+          <div className="flex items-center gap-2 rounded-full border border-divider bg-surface px-3 py-1 font-mono text-[12px] text-positive">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
@@ -98,7 +98,7 @@ export default function ExamDates() {
                 <button
                   type="button"
                   onClick={() => updateFilter('city', 'All')}
-                  className="font-mono text-[10px] text-accent hover:underline cursor-pointer"
+                  className="font-mono text-[12px] text-accent hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -123,7 +123,7 @@ export default function ExamDates() {
                 <button
                   type="button"
                   onClick={() => updateFilter('format', 'All')}
-                  className="font-mono text-[10px] text-accent hover:underline cursor-pointer"
+                  className="font-mono text-[12px] text-accent hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -147,7 +147,7 @@ export default function ExamDates() {
                 <button
                   type="button"
                   onClick={() => updateFilter('module', 'All')}
-                  className="font-mono text-[10px] text-accent hover:underline cursor-pointer"
+                  className="font-mono text-[12px] text-accent hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -167,7 +167,7 @@ export default function ExamDates() {
 
         {/* Quick Filter Pills */}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-divider-soft pt-3">
-          <span className="font-mono text-[11px] text-graphite-light uppercase tracking-wider mr-1">Quick Select:</span>
+          <span className="font-mono text-[12px] text-graphite-light uppercase tracking-wider mr-1">Quick Select:</span>
           {(['Dhaka', 'Chattogram', 'Sylhet'] as const).map(city => (
             <button
               key={city}
@@ -243,13 +243,13 @@ export default function ExamDates() {
                   <div className="flex gap-5">
                     {/* Calendar Badge */}
                     <div className="flex min-w-[76px] flex-col items-center justify-center border-r border-divider pr-5 text-center">
-                      <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-accent">
+                      <div className="font-mono text-[12px] font-bold uppercase tracking-wider text-accent">
                         {monthStr}
                       </div>
                       <div className="font-mono text-3xl font-extrabold text-ink leading-tight">
                         {dayNum}
                       </div>
-                      <div className="font-mono text-[10px] text-graphite-light">
+                      <div className="font-mono text-[12px] text-graphite-light">
                         {weekdayStr} · {yearNum}
                       </div>
                     </div>
@@ -356,7 +356,7 @@ export default function ExamDates() {
           </div>
         </div>
 
-        <div className="mt-4 border-t border-divider-soft pt-3 flex flex-wrap items-center justify-between text-[11px] text-graphite-light">
+        <div className="mt-4 border-t border-divider-soft pt-3 flex flex-wrap items-center justify-between text-[12px] text-graphite-light">
           <div>Required ID: Original, valid passport (photocopies or NID are not accepted by British Council).</div>
           <div>Official Candidate Hotline: +880 9666 773377</div>
         </div>

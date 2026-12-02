@@ -183,7 +183,7 @@ export default function UserProfile() {
               disabled={uploadingAvatar}
               onClick={() => fileInputRef.current?.click()}
               title="Upload new profile picture"
-              className="absolute inset-0 bg-black/60 text-white text-[10px] font-mono flex flex-col items-center justify-center rounded-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer disabled:opacity-75"
+              className="absolute inset-0 bg-black/60 text-white text-[12px] font-mono flex flex-col items-center justify-center rounded-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer disabled:opacity-75"
             >
               <Icon name="upload" />
               <span>{uploadingAvatar ? 'Uploading...' : 'Change'}</span>
@@ -196,16 +196,16 @@ export default function UserProfile() {
                 <h1 className="text-xl font-bold text-ink plex">{user?.name}</h1>
                 <div className="text-sm text-muted mt-0.5">{user?.email}</div>
                 <div className="flex flex-wrap items-center gap-2 mt-2">
-                  <span className="mono text-[10px] text-muted border border-divider px-2 py-0.5" style={{ borderRadius: 2 }}>{user?.country || 'Bangladesh'}</span>
-                  <span className="mono text-[10px] text-muted border border-divider px-2 py-0.5" style={{ borderRadius: 2 }}>{user?.institution || 'East West University'}</span>
-                  <span className="mono text-[10px] text-white bg-[#BE123C] px-2 py-0.5 uppercase tracking-wider" style={{ borderRadius: 2 }}>{user?.role || 'STUDENT'}</span>
+                  <span className="mono text-[12px] text-muted border border-divider px-2 py-0.5" style={{ borderRadius: 2 }}>{user?.country || 'Bangladesh'}</span>
+                  <span className="mono text-[12px] text-muted border border-divider px-2 py-0.5" style={{ borderRadius: 2 }}>{user?.institution || 'East West University'}</span>
+                  <span className="mono text-[12px] text-white bg-[#BE123C] px-2 py-0.5 uppercase tracking-wider" style={{ borderRadius: 2 }}>{user?.role || 'STUDENT'}</span>
                   
                   {/* Photo actions buttons */}
                   <button
                     type="button"
                     disabled={uploadingAvatar}
                     onClick={() => fileInputRef.current?.click()}
-                    className="mono text-[10px] text-accent hover:underline cursor-pointer flex items-center gap-1 ml-1"
+                    className="mono text-[12px] text-accent hover:underline cursor-pointer flex items-center gap-1 ml-1"
                   >
                     <Icon name="upload" /> {user?.avatarUrl ? 'Change Photo' : 'Upload Photo'}
                   </button>
@@ -214,7 +214,7 @@ export default function UserProfile() {
                       type="button"
                       disabled={uploadingAvatar}
                       onClick={handleRemoveAvatar}
-                      className="mono text-[10px] text-muted hover:text-[#DC2626] cursor-pointer flex items-center gap-1"
+                      className="mono text-[12px] text-muted hover:text-[#DC2626] cursor-pointer flex items-center gap-1"
                     >
                       <Icon name="trash" /> Remove
                     </button>
@@ -222,7 +222,7 @@ export default function UserProfile() {
                 </div>
 
                 {avatarError && (
-                  <div className="mt-2 text-[11px] text-[#DC2626] font-mono">
+                  <div className="mt-2 text-[12px] text-[#DC2626] font-mono">
                     ⚠ {avatarError}
                   </div>
                 )}
@@ -250,7 +250,7 @@ export default function UserProfile() {
                 ['TOTAL ATTEMPTS', String(results.length)],
               ].map(([l, v]) => (
                 <div key={l}>
-                  <div className="mono text-[10px] font-semibold text-subtle tracking-wider">{l}</div>
+                  <div className="mono text-[12px] font-semibold text-subtle tracking-wider">{l}</div>
                   <div className="mono text-xl font-bold text-ink mt-0.5">{v}</div>
                 </div>
               ))}
@@ -350,7 +350,7 @@ export default function UserProfile() {
                 <div className="label-tag mb-0.5">EXAM & PRACTICE HISTORY</div>
                 <h2 className="text-sm font-semibold text-ink plex">Recent Attempt Records ({results.length})</h2>
               </div>
-              <NavLink to="/results" className="mono text-[11px] text-accent hover:underline">
+              <NavLink to="/results" className="mono text-[12px] text-accent hover:underline">
                 View All Results →
               </NavLink>
             </div>
@@ -359,7 +359,7 @@ export default function UserProfile() {
                 <div key={item.id} className="p-4 flex items-center justify-between hover:bg-surface-2 transition-colors">
                   <div>
                     <div className="text-xs font-semibold text-ink plex">{item.testTitle}</div>
-                    <div className="mono text-[10px] text-subtle mt-1">
+                    <div className="mono text-[12px] text-subtle mt-1">
                       {new Date(item.completedAt).toLocaleDateString()} · {item.testType} · {item.source}
                     </div>
                   </div>
@@ -392,7 +392,7 @@ export default function UserProfile() {
                   <span className="text-lg"><Icon name={ach.earned ? 'trophy' : 'lock'} /></span>
                   <div>
                     <div className={`text-xs font-semibold ${ach.earned ? 'text-ink' : 'text-ink-2'}`}>{ach.title}</div>
-                    <div className={`text-[11px] mt-0.5 ${ach.earned ? 'text-muted' : 'text-ink-4'}`}>{ach.desc}</div>
+                    <div className={`text-[12px] mt-0.5 ${ach.earned ? 'text-muted' : 'text-ink-4'}`}>{ach.desc}</div>
                   </div>
                 </div>
               ))}
@@ -410,7 +410,7 @@ export default function UserProfile() {
               <div className="space-y-2">
                 {bandHistory.map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3">
-                    <span className="w-8 font-mono text-[10px] text-subtle">{item.label}</span>
+                    <span className="w-8 font-mono text-[12px] text-subtle">{item.label}</span>
                     <div className="flex-1 bg-surface-3 h-3 rounded overflow-hidden">
                       <div
                         className="bg-rose-600 h-full rounded transition-all duration-500"

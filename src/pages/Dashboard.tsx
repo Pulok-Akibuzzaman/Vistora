@@ -195,10 +195,10 @@ export default function Dashboard() {
           <div className="flex flex-col items-center">
             <BandArc score={overallBand} target={targetBand} />
             <div className="mt-3 text-center">
-              <div className="text-[11px] text-subtle">
+              <div className="text-[12px] text-subtle">
                 Target: <span className="mono text-accent font-medium">{targetBand.toFixed(1)}</span>
               </div>
-              <div className="text-[11px] text-subtle mt-0.5">
+              <div className="text-[12px] text-subtle mt-0.5">
                 Gap:{' '}
                 <span className="mono text-accent-2 font-medium">
                   {overallBand !== null
@@ -210,11 +210,11 @@ export default function Dashboard() {
           </div>
           <div className="blueprint-rule mt-4" />
           <div className="mt-3 space-y-2">
-            <div className="mono text-[10px] text-subtle tracking-widest">PROGRESS TOWARDS GOAL</div>
+            <div className="mono text-[12px] text-subtle tracking-widest">PROGRESS TOWARDS GOAL</div>
             <div className="prog-bar">
               <div className="prog-bar-fill bg-[#DC2626]" style={{ width: overallBand !== null ? `${Math.min(100, (overallBand / targetBand) * 100)}%` : '0%' }} />
             </div>
-            <div className="mono text-[11px] text-graphite">
+            <div className="mono text-[12px] text-graphite">
               {overallBand !== null ? `${Math.min(100, Math.round((overallBand / targetBand) * 100))}% — ` : '0% — '}
               <span className="text-positive font-medium">{overallBand !== null ? 'Active Track' : 'Start First Practice Test'}</span>
             </div>
@@ -228,7 +228,7 @@ export default function Dashboard() {
               <span className="w-1 h-4 bg-[#DC2626]" style={{ borderRadius: 1 }} />
               <span className="text-sm font-semibold text-ink plex">Live Skill Breakdown (Computed from Your Attempts)</span>
             </div>
-            <span className="mono text-[10px] text-subtle">{examResults.length} test records evaluated</span>
+            <span className="mono text-[12px] text-subtle">{examResults.length} test records evaluated</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-divider-soft">
             {skillScores.map(s => {
@@ -250,7 +250,7 @@ export default function Dashboard() {
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-ink-2 plex">{s.skill}</span>
                         {s.hasAttempts && s.attemptsCount ? (
-                          <span className="mono text-[9px] px-1.5 py-0.5 bg-paper text-subtle border border-divider-soft rounded">
+                          <span className="mono text-[12px] px-1.5 py-0.5 bg-paper text-subtle border border-divider-soft rounded">
                             {s.attemptsCount} {s.attemptsCount === 1 ? 'record' : 'records'}
                           </span>
                         ) : null}
@@ -262,7 +262,7 @@ export default function Dashboard() {
                             Band {scoreVal.toFixed(1)}
                           </span>
                         ) : (
-                          <span className="mono text-[11px] text-subtle font-medium px-2 py-0.5 bg-surface-2 rounded border border-divider-soft">
+                          <span className="mono text-[12px] text-subtle font-medium px-2 py-0.5 bg-surface-2 rounded border border-divider-soft">
                             Unassessed
                           </span>
                         )}
@@ -290,7 +290,7 @@ export default function Dashboard() {
                           }}
                         />
                       </div>
-                      <span className="text-[10px] text-subtle">
+                      <span className="text-[12px] text-subtle">
                         {hasScore ? (
                           scoreVal < s.target
                             ? `+${(s.target - scoreVal).toFixed(1)} needed`
@@ -319,7 +319,7 @@ export default function Dashboard() {
               <span className="w-1 h-4 bg-[#BE123C]" style={{ borderRadius: 1 }} />
               <span className="text-sm font-semibold text-ink plex">Recent Activity & Submissions</span>
             </div>
-            <NavLink to="/results" className="text-[11px] text-accent hover:underline">
+            <NavLink to="/results" className="text-[12px] text-accent hover:underline">
               View full report →
             </NavLink>
           </div>
@@ -327,7 +327,7 @@ export default function Dashboard() {
             <thead>
               <tr className="border-b border-divider-faint">
                 {['TYPE', 'ACTIVITY', 'SCORE', 'TIME', 'STATUS'].map(h => (
-                  <th key={h} className="mono text-[9px] text-faint tracking-widest font-medium text-left px-5 py-2.5">{h}</th>
+                  <th key={h} className="mono text-[12px] text-faint tracking-widest font-medium text-left px-5 py-2.5">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -336,7 +336,7 @@ export default function Dashboard() {
                 activities.map(a => (
                   <tr key={a.id} className="border-b border-divider-faint hover:bg-surface-2 transition-colors">
                     <td className="px-5 py-3">
-                      <span className="mono text-[9px] font-medium px-1.5 py-0.5"
+                      <span className="mono text-[12px] font-medium px-1.5 py-0.5"
                         style={{
                           borderRadius: 2,
                           color: themeText(a.type === 'Writing' ? '#BE123C' : a.type === 'Test' ? '#0F172A' : '#DC2626'),
@@ -347,9 +347,9 @@ export default function Dashboard() {
                     </td>
                     <td className="px-5 py-3 text-[12px] text-ink-2 font-medium">{a.title}</td>
                     <td className="px-5 py-3 mono text-[12px] text-graphite font-semibold">{a.score}</td>
-                    <td className="px-5 py-3 mono text-[11px] text-subtle">{a.time}</td>
+                    <td className="px-5 py-3 mono text-[12px] text-subtle">{a.time}</td>
                     <td className="px-5 py-3">
-                      <span className="mono text-[9px] px-2 py-0.5 border tracking-widest rounded bg-emerald-50 text-emerald-800 border-emerald-200">
+                      <span className="mono text-[12px] px-2 py-0.5 border tracking-widest rounded bg-emerald-50 text-emerald-800 border-emerald-200">
                         {a.status.toUpperCase()}
                       </span>
                     </td>
@@ -387,25 +387,25 @@ export default function Dashboard() {
                     }}
                   />
                 </div>
-                <span className="mono text-[9px] text-faint">{d.day[0]}</span>
+                <span className="mono text-[12px] text-faint">{d.day[0]}</span>
               </div>
             ))}
           </div>
           <div className="blueprint-rule mt-3 mb-3" />
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-[11px] text-muted">Daily avg this week</span>
-              <span className="mono text-[11px] text-graphite font-medium">
+              <span className="text-[12px] text-muted">Daily avg this week</span>
+              <span className="mono text-[12px] text-graphite font-medium">
                 {Math.round(weeklyProgress.reduce((a, b) => a + b.mins, 0) / 7)} min
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[11px] text-muted">Active streak</span>
-              <span className="mono text-[11px] text-accent-2 font-medium">6 days active</span>
+              <span className="text-[12px] text-muted">Active streak</span>
+              <span className="mono text-[12px] text-accent-2 font-medium">6 days active</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[11px] text-muted">Tests completed</span>
-              <span className="mono text-[11px] text-graphite font-medium">{examResults.length} sessions</span>
+              <span className="text-[12px] text-muted">Tests completed</span>
+              <span className="mono text-[12px] text-graphite font-medium">{examResults.length} sessions</span>
             </div>
           </div>
         </div>
@@ -420,7 +420,7 @@ export default function Dashboard() {
               <div key={rec.title} className="p-4 border border-divider rounded-sm flex flex-col justify-between hover:border-electric transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="mono text-[9px] px-2 py-0.5 rounded bg-rose-50 text-rose-800 font-bold">{rec.priority}</span>
+                    <span className="mono text-[12px] px-2 py-0.5 rounded bg-rose-50 text-rose-800 font-bold">{rec.priority}</span>
                   </div>
                   <h3 className="font-plex text-sm font-bold text-ink">{rec.title}</h3>
                   <p className="mt-1 text-xs text-graphite-mid leading-5">{rec.desc}</p>
@@ -440,13 +440,13 @@ export default function Dashboard() {
           <div className="flex items-center gap-3">
             <span className="w-1 h-4 bg-[#DC2626]" style={{ borderRadius: 1 }} />
             <span className="text-sm font-semibold text-ink plex">Study Task Tracker</span>
-            <span className="mono text-[9px] text-accent bg-electric-dim px-2 py-0.5" style={{ borderRadius: 2 }}>LIVE SYNC</span>
+            <span className="mono text-[12px] text-accent bg-electric-dim px-2 py-0.5" style={{ borderRadius: 2 }}>LIVE SYNC</span>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-24 prog-bar">
               <div className="prog-bar-fill bg-[#DC2626]" style={{ width: `${tasks.length ? (completedTasks / tasks.length) * 100 : 0}%` }} />
             </div>
-            <span className="mono text-[10px] text-muted">{completedTasks}/{tasks.length} complete</span>
+            <span className="mono text-[12px] text-muted">{completedTasks}/{tasks.length} complete</span>
           </div>
         </div>
 
@@ -470,7 +470,7 @@ export default function Dashboard() {
             >
               Add Task
             </button>
-            <p className="mt-3 text-[10px] leading-relaxed text-subtle">Tasks are synchronized dynamically with your platform backend.</p>
+            <p className="mt-3 text-[12px] leading-relaxed text-subtle">Tasks are synchronized dynamically with your platform backend.</p>
           </form>
 
           <div className="divide-y divide-divider-soft">
@@ -480,19 +480,19 @@ export default function Dashboard() {
                   type="button"
                   aria-label={task.complete ? `Mark ${task.title} incomplete` : `Mark ${task.title} complete`}
                   onClick={() => toggleTask(task.id, task.complete)}
-                  className={`h-5 w-5 flex-shrink-0 border flex items-center justify-center mono text-[10px] transition-colors ${task.complete ? 'border-[#DC2626] bg-[#DC2626] text-white' : 'border-line-strong bg-surface text-transparent hover:border-[#DC2626]'}`}
+                  className={`h-5 w-5 flex-shrink-0 border flex items-center justify-center mono text-[12px] transition-colors ${task.complete ? 'border-[#DC2626] bg-[#DC2626] text-white' : 'border-line-strong bg-surface text-transparent hover:border-[#DC2626]'}`}
                   style={{ borderRadius: 2 }}
                 >
                   ✓
                 </button>
                 <div className="min-w-0 flex-1">
                   <div className={`text-[12px] font-medium transition-colors ${task.complete ? 'text-subtle line-through' : 'text-ink-2'}`}>{task.title}</div>
-                  <div className="mono text-[9px] text-subtle mt-0.5">{task.due.toUpperCase()}</div>
+                  <div className="mono text-[12px] text-subtle mt-0.5">{task.due.toUpperCase()}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => deleteTask(task.id)}
-                  className="mono text-[9px] text-faint opacity-100 sm:opacity-0 sm:group-hover:opacity-100 hover:text-accent transition-all"
+                  className="mono text-[12px] text-faint opacity-100 sm:opacity-0 sm:group-hover:opacity-100 hover:text-accent transition-all"
                 >
                   REMOVE
                 </button>
@@ -500,7 +500,7 @@ export default function Dashboard() {
             )) : (
               <div className="flex min-h-40 flex-col items-center justify-center p-6 text-center">
                 <div className="mono text-xs font-semibold text-ink">ALL CLEAR</div>
-                <p className="mt-1 text-[11px] text-subtle">Add your next study task to keep momentum.</p>
+                <p className="mt-1 text-[12px] text-subtle">Add your next study task to keep momentum.</p>
               </div>
             )}
           </div>
@@ -513,9 +513,9 @@ export default function Dashboard() {
           <div className="flex items-center gap-3">
             <span className="w-1 h-4 bg-[#BE123C]" style={{ borderRadius: 1 }} />
             <span className="text-sm font-semibold text-ink plex">Live Exam Results Archive</span>
-            <span className="mono text-[9px] text-accent-2 bg-violet-dim px-2 py-0.5" style={{ borderRadius: 2 }}>{examResults.length} RECORDED</span>
+            <span className="mono text-[12px] text-accent-2 bg-violet-dim px-2 py-0.5" style={{ borderRadius: 2 }}>{examResults.length} RECORDED</span>
           </div>
-          <NavLink to="/results" className="mono text-[10px] text-accent hover:underline">Full diagnostic reports →</NavLink>
+          <NavLink to="/results" className="mono text-[12px] text-accent hover:underline">Full diagnostic reports →</NavLink>
         </div>
 
         {selectedResult ? (
@@ -529,7 +529,7 @@ export default function Dashboard() {
                 >
                   <div>
                     <div className="text-xs font-semibold text-ink plex">{result.testTitle}</div>
-                    <div className="mono text-[10px] text-subtle mt-1">
+                    <div className="mono text-[12px] text-subtle mt-1">
                       {new Date(result.completedAt).toLocaleDateString()} · {result.testType}
                     </div>
                   </div>
@@ -553,7 +553,7 @@ export default function Dashboard() {
                   <div className="mono text-2xl font-bold text-accent">
                     {selectedResult.overallBand !== null ? selectedResult.overallBand.toFixed(1) : '—'}
                   </div>
-                  <div className="mono text-[9px] text-subtle">OVERALL BAND</div>
+                  <div className="mono text-[12px] text-subtle">OVERALL BAND</div>
                 </div>
               </div>
               <p className="mt-4 text-xs leading-6 text-ink-4">{selectedResult.comment}</p>

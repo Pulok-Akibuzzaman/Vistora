@@ -104,7 +104,7 @@ export default function WritingEval() {
 
   const BandPill = ({ label, score }: { label: string; score: number }) => (
     <div className="bg-surface-2 border border-divider p-3 text-center" style={{ borderRadius: 3 }}>
-      <div className="mono text-[9px] text-subtle tracking-widest mb-1">{label}</div>
+      <div className="mono text-[12px] text-subtle tracking-widest mb-1">{label}</div>
       <div className={`mono text-xl font-bold ${score >= 7.5 ? 'text-positive' : score >= 6.5 ? 'text-accent' : score > 0 ? 'text-caution' : 'text-rose-600'}`}>
         {score.toFixed(1)}
       </div>
@@ -151,7 +151,7 @@ export default function WritingEval() {
                 <button
                   type="button"
                   onClick={() => setPrompt(SAMPLE_PROMPTS[task])}
-                  className="mono text-[11px] text-accent hover:underline font-semibold"
+                  className="mono text-[12px] text-accent hover:underline font-semibold"
                 >
                   + Use sample Cambridge prompt
                 </button>
@@ -159,7 +159,7 @@ export default function WritingEval() {
                   <button
                     type="button"
                     onClick={() => setPrompt('')}
-                    className="mono text-[11px] text-graphite-light hover:text-rose-600"
+                    className="mono text-[12px] text-graphite-light hover:text-rose-600"
                   >
                     ✕ Clear
                   </button>
@@ -193,7 +193,7 @@ export default function WritingEval() {
                     setPrompt(SAMPLE_PROMPTS[task])
                     setEssay(task === '1' ? SAMPLE_ESSAY_TASK1 : SAMPLE_ESSAY_TASK2)
                   }}
-                  className="mono text-[11px] text-accent hover:underline font-semibold hidden sm:inline-block"
+                  className="mono text-[12px] text-accent hover:underline font-semibold hidden sm:inline-block"
                 >
                   + Load demo essay
                 </button>
@@ -204,19 +204,19 @@ export default function WritingEval() {
                       setEssay('')
                       setSaved(false)
                     }}
-                    className="mono text-[11px] text-graphite-light hover:text-rose-600"
+                    className="mono text-[12px] text-graphite-light hover:text-rose-600"
                   >
                     ✕ Clear
                   </button>
                 )}
                 <span
-                  className={`mono text-[11px] font-bold ${
+                  className={`mono text-[12px] font-bold ${
                     wordCount < minWords ? 'text-rose-600' : 'text-emerald-600'
                   }`}
                 >
                   {wordCount} words
                 </span>
-                <span className="mono text-[10px] text-subtle">Required: {minWords}+</span>
+                <span className="mono text-[12px] text-subtle">Required: {minWords}+</span>
               </div>
             </div>
             <textarea
@@ -276,11 +276,11 @@ export default function WritingEval() {
                   <div className="flex items-center gap-2 mb-1">
                     <span className="label-tag">OFFICIAL BAND PREDICTION</span>
                     {feedback.band === 0 ? (
-                      <span className="text-[10px] font-mono font-bold bg-rose-100 text-rose-800 border border-rose-300 px-2 py-0.5 rounded">
+                      <span className="text-[12px] font-mono font-bold bg-rose-100 text-rose-800 border border-rose-300 px-2 py-0.5 rounded">
                         OFF-TOPIC / NON-RESPONSIVE
                       </span>
                     ) : feedback.aiEngine ? (
-                      <span className="text-[10px] font-mono font-semibold bg-rose-50 text-accent border border-rose-200 px-2 py-0.5 rounded">
+                      <span className="text-[12px] font-mono font-semibold bg-rose-50 text-accent border border-rose-200 px-2 py-0.5 rounded">
                         <Icon name="zap" /> {feedback.aiEngine}
                       </span>
                     ) : null}
@@ -291,7 +291,7 @@ export default function WritingEval() {
                   <div className={`mono text-3xl font-bold ${feedback.band >= 7.5 ? 'text-positive' : feedback.band >= 6.5 ? 'text-accent' : feedback.band > 0 ? 'text-caution' : 'text-rose-600'}`}>
                     {feedback.band.toFixed(1)}
                   </div>
-                  <div className="mono text-[8px] text-subtle">OVERALL BAND</div>
+                  <div className="mono text-[12px] text-subtle">OVERALL BAND</div>
                 </div>
               </div>
 
@@ -310,22 +310,22 @@ export default function WritingEval() {
               {feedback.criteriaFeedback && (
                 <div className="mt-3 pt-3 border-t border-divider-soft space-y-2">
                   {feedback.criteriaFeedback.ta && (
-                    <div className="text-[11px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
+                    <div className="text-[12px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
                       <strong className="text-ink">Task Response:</strong> {feedback.criteriaFeedback.ta}
                     </div>
                   )}
                   {feedback.criteriaFeedback.cc && (
-                    <div className="text-[11px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
+                    <div className="text-[12px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
                       <strong className="text-ink">Coherence & Cohesion:</strong> {feedback.criteriaFeedback.cc}
                     </div>
                   )}
                   {feedback.criteriaFeedback.lr && (
-                    <div className="text-[11px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
+                    <div className="text-[12px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
                       <strong className="text-ink">Lexical Resource:</strong> {feedback.criteriaFeedback.lr}
                     </div>
                   )}
                   {feedback.criteriaFeedback.gra && (
-                    <div className="text-[11px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
+                    <div className="text-[12px] text-ink-4 bg-surface-2 p-2 rounded border border-divider">
                       <strong className="text-ink">Grammar & Accuracy:</strong> {feedback.criteriaFeedback.gra}
                     </div>
                   )}
@@ -358,7 +358,7 @@ export default function WritingEval() {
               {feedback.detectedAcademicWords?.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {feedback.detectedAcademicWords.map(w => (
-                    <span key={w} className="mono text-[10px] px-2 py-0.5 rounded bg-surface-3 text-ink-3 border border-divider">
+                    <span key={w} className="mono text-[12px] px-2 py-0.5 rounded bg-surface-3 text-ink-3 border border-divider">
                       {w}
                     </span>
                   ))}
@@ -368,9 +368,9 @@ export default function WritingEval() {
                 <div key={i} className="mt-2 p-2.5 bg-surface-2 border border-divider rounded text-xs">
                   <div className="font-bold text-ink flex items-center justify-between">
                     <span>Word: "{v.word}"</span>
-                    <span className="mono text-[9px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">{v.level}</span>
+                    <span className="mono text-[12px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">{v.level}</span>
                   </div>
-                  <div className="text-[11px] text-ink-4 mt-1">Upgrade: <span className="font-semibold text-rose-600">{v.suggestion}</span></div>
+                  <div className="text-[12px] text-ink-4 mt-1">Upgrade: <span className="font-semibold text-rose-600">{v.suggestion}</span></div>
                 </div>
               ))}
             </div>
@@ -382,8 +382,8 @@ export default function WritingEval() {
                 {feedback.grammar?.map((g, i) => (
                   <div key={i} className="p-2.5 bg-surface-2 border border-divider rounded text-xs">
                     <div className="font-semibold text-ink">{g.text}</div>
-                    <div className="text-[11px] text-muted mt-0.5">{g.issue}</div>
-                    {g.fix && <div className="text-[11px] text-emerald-800 font-medium mt-1">Tip: {g.fix}</div>}
+                    <div className="text-[12px] text-muted mt-0.5">{g.issue}</div>
+                    {g.fix && <div className="text-[12px] text-emerald-800 font-medium mt-1">Tip: {g.fix}</div>}
                   </div>
                 ))}
               </div>
