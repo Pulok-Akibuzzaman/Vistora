@@ -2322,8 +2322,8 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
         <p className="mt-1 font-plex text-sm text-ink">{content.label}</p>
       </div>
 
-      <div className="mx-auto grid min-h-0 w-full max-w-7xl flex-1 gap-5 overflow-y-auto p-5 lg:grid-cols-2 lg:p-8">
-        <section className="border border-divider bg-surface p-6">
+      <div className="mx-auto grid min-h-0 w-full flex-1 gap-5 overflow-y-auto p-4 lg:grid-cols-5 lg:p-6">
+        <section className="border border-divider bg-surface p-6 lg:col-span-2">
           <div className="font-mono text-xs uppercase tracking-widest text-accent">Speaking prompt</div>
           <h2 className="mt-3 font-plex text-xl font-bold leading-8 text-ink">{content.title}</h2>
           <p className="mt-3 border-l-2 border-electric-dim pl-4 font-plex text-sm leading-6 text-graphite-mid">{content.intro}</p>
@@ -2371,7 +2371,7 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
           )}
         </section>
 
-        <aside className="theme-fixed flex flex-col gap-4 border border-divider bg-navy p-6 text-white">
+        <aside className="theme-fixed flex flex-col gap-4 border border-divider bg-navy p-5 text-white lg:col-span-3">
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-electric-light">Voice recorder · Part {activePart}</div>
             <div className="mt-4 flex items-center justify-between">
@@ -2432,8 +2432,8 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
               value={transcripts[activePart] || ''}
               onChange={e => setTranscript(activePart, e.target.value)}
               placeholder={recording ? 'Listening... Speak into your microphone...' : 'Candidate speech transcript will appear here. You can also edit or paste words if needed.'}
-              rows={11}
-              className="mt-2 min-h-[220px] w-full resize-y rounded border border-navy-light bg-surface px-3 py-2.5 font-plex text-[13px] leading-relaxed text-ink placeholder:text-graphite-light focus:border-electric focus:outline-none focus:ring-1 focus:ring-electric"
+              rows={8}
+              className="mt-2 min-h-[160px] w-full resize-y rounded border border-navy-light bg-surface px-3 py-2.5 font-plex text-[13px] leading-relaxed text-ink placeholder:text-graphite-light focus:border-electric focus:outline-none focus:ring-1 focus:ring-electric"
             />
 
             {interimText && (
