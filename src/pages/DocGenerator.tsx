@@ -954,7 +954,7 @@ export default function DocGenerator() {
               : 'bg-surface border border-divider text-graphite hover:text-ink'
             }`}
         >
-          <Icon name="books" /> Templates for SOPs ({SOP_TEMPLATES.length})
+          <Icon name="books" /> Templates ({SOP_TEMPLATES.length})
         </button>
         <button
           type="button"
@@ -979,13 +979,12 @@ export default function DocGenerator() {
           <section className="corner-mark border border-divider bg-surface p-5 sm:p-6" style={{ borderRadius: 4 }}>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-3xl">
-                <div className="label-tag mb-1.5">CS-SOP REFERENCE ARCHIVE · BLUEPRINTS &amp; REAL EXAMPLES</div>
+                <div className="label-tag mb-1.5">REFERENCE ARCHIVE · SOPs, COVER LETTERS, CVs &amp; PERSONAL STATEMENTS</div>
                 <h2 className="text-lg font-bold text-ink plex">
-                  Computer Science &amp; Graduate Statement of Purpose Templates
+                  Application Document Templates &amp; Official Guides
                 </h2>
                 <p className="mt-1.5 text-xs leading-6 text-graphite-mid">
-                  Structured around patterns from successful admitted CS PhD &amp; Master’s Statements of Purpose in the crowdsourced{' '}
-                  <strong>CS-SOP Notion repository</strong>. Use these subfield blueprints to frame research hypotheses, concrete engineering or proof contributions, and specific faculty fit—then load any template straight into the generator.
+                  Structured around patterns from the <strong>CS-SOP Notion repository</strong>, <strong>MIT CAPD</strong>, <strong>Harvard FAS</strong>, <strong>Overleaf</strong>, and <strong>UCAS</strong>. Browse by category below—then load any template straight into the generator.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
@@ -1097,6 +1096,16 @@ export default function DocGenerator() {
                   >
                     {templateCopied ? '✓ Copied!' : 'Copy Template'}
                   </button>
+                  {activeTemplate.sourceUrl && (
+                    <a
+                      href={activeTemplate.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5"
+                    >
+                      {activeTemplate.sourceLabel || 'Official Source'} <Icon name="external" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => printFormattedDocument(selectedTemplate.templateText, selectedTemplate.title, 'sop')}
