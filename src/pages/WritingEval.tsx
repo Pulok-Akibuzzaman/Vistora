@@ -30,7 +30,7 @@ const SAMPLE_PROMPTS: Record<'1' | '2', string> = {
 
 export default function WritingEval() {
   const { user } = useAuth()
-  const [task, setTask] = useState<'1' | '2'>('2')
+  const [task, setTask] = useState<'1' | '2'>('1')
   const [prompt, setPrompt] = useState('')
   const [essay, setEssay] = useState('')
   const [feedback, setFeedback] = useState<WritingEvaluationResult | null>(null)
