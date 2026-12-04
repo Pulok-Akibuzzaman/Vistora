@@ -290,7 +290,8 @@ Evaluate the candidate's IELTS essay strictly and genuinely according to officia
 CRITICAL SCORING RULES:
 - Never inflate scores or default to 6.5. Score strictly based on the actual text provided.
 - If the response is gibberish, random characters, keyboard mashing, meaningless text, or completely unassessable, you MUST score 0.0 for all four criteria and overallBand.
-- If the response is only a few words, copied from the prompt, or completely off-topic/incoherent, score between 1.0 and 3.0.
+- If the response is completely OFF-TOPIC or answers a different prompt/task than the QUESTION PROMPT (for example, writing a crime essay for a housing chart prompt), Task Achievement / Task Response (taBand) MUST be 1.0 to 2.5 (never above 3.0), and overallBand must reflect this severe penalty (typically 2.5 to 4.0, never 6.0+).
+- If the response is only a few words or copied from the prompt, score between 1.0 and 3.0.
 - Use the full 0.0 to 9.0 scale in 0.5 increments.
 
 Respond strictly in valid JSON matching this schema:
