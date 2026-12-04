@@ -31,13 +31,13 @@ const SKILL_META: Record<string, { icon: IconName; path: string; cta: string; du
 }
 
 const DEFAULT_WEEKLY = [
-  { day: 'Mon', mins: 65 },
-  { day: 'Tue', mins: 90 },
-  { day: 'Wed', mins: 45 },
-  { day: 'Thu', mins: 120 },
-  { day: 'Fri', mins: 80 },
-  { day: 'Sat', mins: 30 },
-  { day: 'Sun', mins: 15 },
+  { day: 'Mon', mins: 0 },
+  { day: 'Tue', mins: 0 },
+  { day: 'Wed', mins: 0 },
+  { day: 'Thu', mins: 0 },
+  { day: 'Fri', mins: 0 },
+  { day: 'Sat', mins: 0 },
+  { day: 'Sun', mins: 0 },
 ]
 
 export default function Dashboard() {
@@ -109,7 +109,7 @@ export default function Dashboard() {
         ? scoredAttempts.reduce((sum, r) => sum + (r.overallBand || 0), 0) / scoredAttempts.length
         : null
   const targetBand = stats?.targetBand ?? (user?.targetBand || 8.0)
-  const streakDays = stats?.streakDays ?? 6
+  const streakDays = stats?.streakDays ?? 0
 
   // Order skills consistently: Writing, Reading, Listening, Speaking
   const skillScores = useMemo(() => {
