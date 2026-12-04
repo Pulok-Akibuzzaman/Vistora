@@ -1096,14 +1096,14 @@ export default function DocGenerator() {
                   >
                     {templateCopied ? '✓ Copied!' : 'Copy Template'}
                   </button>
-                  {activeTemplate.sourceUrl && (
+                  {selectedTemplate.sourceUrl && (
                     <a
-                      href={activeTemplate.sourceUrl}
+                      href={selectedTemplate.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5"
                     >
-                      {activeTemplate.sourceLabel || 'Official Source'} <Icon name="external" />
+                      {selectedTemplate.sourceLabel || 'Official Source'} <Icon name="external" />
                     </a>
                   )}
                   <button
