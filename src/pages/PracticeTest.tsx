@@ -8,6 +8,7 @@ import { READING_ANSWERS_19, READING_PASSAGES_19 } from '../data/readingTest19'
 import { READING_ANSWERS_192, READING_PASSAGES_192 } from '../data/readingTest19_2'
 import { READING_ANSWERS_21, READING_PASSAGES_21 } from '../data/readingTest21'
 import { READING_ANSWERS_21_T2, READING_PASSAGES_21_T2 } from '../data/readingTest21_2'
+import { GRAMMAR_TESTS } from '../data/grammarTests'
 import { LISTENING_ANSWERS, LISTENING_PARTS_1 } from '../data/listeningTest1'
 import { LISTENING_ANSWERS_2, LISTENING_PARTS_2 } from '../data/listeningTest2'
 import FullTestResult from '../components/FullTestResult'
@@ -20,7 +21,7 @@ import { NavLink } from 'react-router'
 import { getCustomTests, type CustomTest } from '../lib/customTests'
 import type { ReadingPassage } from '../data/readingTest21'
 
-type TestType = 'Reading' | 'Listening' | 'Writing' | 'Speaking' | 'Full Test'
+type TestType = 'Reading' | 'Listening' | 'Writing' | 'Speaking' | 'Full Test' | 'Grammar'
 
 type Test = {
   id: string
@@ -122,9 +123,21 @@ const TESTS: Test[] = [
   { id: 's20-p1', type: 'Speaking', module: 'Academic', title: 'IELTS 20 — Speaking Test 1 · Part 1 (Walking)', questions: 1, duration: 5, difficulty: 'Interview', status: 'New', part: 1, book: '20', testNumber: 20 },
   { id: 's20-p2', type: 'Speaking', module: 'Academic', title: 'IELTS 20 — Speaking Test 1 · Part 2 (Play/Film)', questions: 1, duration: 4, difficulty: 'Long turn', status: 'New', part: 2, book: '20', testNumber: 20 },
   { id: 's20-p3', type: 'Speaking', module: 'Academic', title: 'IELTS 20 — Speaking Test 1 · Part 3 (Theatre & Acting)', questions: 1, duration: 5, difficulty: 'Discussion', status: 'New', part: 3, book: '20', testNumber: 20 },
+  ...GRAMMAR_TESTS.map(g => ({
+    id: g.id,
+    type: 'Grammar' as const,
+    module: 'Academic' as const,
+    title: g.title,
+    questions: g.questions.length,
+    duration: g.duration,
+    difficulty: g.difficulty,
+    status: 'New' as const,
+    book: '18',
+    testNumber: g.testNumber,
+  })),
 ]
 
-const FILTERS = ['All', 'Full Test', 'Reading', 'Listening', 'Writing', 'Speaking'] as const
+const FILTERS = ['All', 'Full Test', 'Reading', 'Listening', 'Writing', 'Speaking', 'Grammar'] as const
 const BOOK_FILTERS = ['All', 'IELTS 18', 'IELTS 19', 'IELTS 20', 'IELTS 21'] as const
 type FullTestModule = 'Listening' | 'Reading' | 'Writing' | 'Speaking'
 const FULL_TEST_ORDER: FullTestModule[] = ['Listening', 'Reading', 'Writing', 'Speaking']
@@ -2474,6 +2487,83 @@ function SpeakingExam({ currentPart, setCurrentPart, timeLeft, part, onRecording
   )
 }
 
+function GrammarExam({
+  testId,
+  answers,
+  setAnswers,
+  timeLeft,
+  onFinish,
+}: {
+  testId: string
+  answers: Record<number, string>
+  setAnswers: React.Dispatch<React.SetStateAction<Record<number, string>>>
+  timeLeft: number
+  onFinish: () => void
+}) {
+  const testSet = GRAMMAR_TESTS.find(g => g.id === testId) || GRAMMAR_TESTS[0]
+  const answeredCount = testSet.questions.filter(q => answers[q.id] !== undefined && answers[q.id] !== '').length
+  const formatTime = (seconds: number) =>
+    `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+
+  return (
+    <main className="fixed inset-x-0 bottom-0 top-14 z-30 flex flex-col bg-paper">
+      <header className="flex min-h-14 items-center justify-between border-b border-divider bg-surface px-4">
+        <div className="flex items-center gap-5">
+          <div className="border-r border-divider pr-5 font-plex text-2xl font-bold tracking-tight text-accent">IELTS</div>
+          <div>
+            <div className="font-plex text-xs font-semibold text-ink">Grammar Practice</div>
+            <div className="font-plex text-xs text-graphite-mid">{testSet.topic} · {answeredCount}/{testSet.questions.length} answered</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <div className="text-right">
+            <div className={`font-mono text-sm font-semibold ${timeLeft < 120 ? 'text-accent' : 'text-ink'}`}>{formatTime(timeLeft)}</div>
+            <div className="font-mono text-xs uppercase text-graphite-light">Time left</div>
+          </div>
+          <ThemeToggle className="h-9 w-9 rounded-sm border-divider bg-surface text-ink hover:border-line-strong" />
+          <button onClick={onFinish} className="rounded-sm bg-navy px-4 py-2 font-plex text-xs font-semibold text-white">Finish</button>
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-4xl flex-1 overflow-y-auto p-5 sm:p-8 space-y-5">
+        <div className="border-b border-divider pb-4">
+          <span className="font-mono text-xs uppercase tracking-widest text-accent">{testSet.topic}</span>
+          <h1 className="mt-1 font-plex text-xl font-bold text-ink">{testSet.title}</h1>
+          <p className="mt-1 font-plex text-xs text-graphite-mid">Choose the grammatically accurate option (A, B, C, or D) to complete each sentence.</p>
+        </div>
+
+        {testSet.questions.map((q, idx) => (
+          <div key={q.id} className="rounded-card border border-divider bg-surface p-5">
+            <div className="flex items-start gap-3">
+              <span className="font-mono text-xs font-bold text-accent mt-1">{String(idx + 1).padStart(2, '0')}</span>
+              <p className="font-plex text-sm font-medium leading-6 text-ink">{q.prompt}</p>
+            </div>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2 pl-7">
+              {q.options.map((opt, optIdx) => {
+                const selected = answers[q.id] === String(optIdx)
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setAnswers(prev => ({ ...prev, [q.id]: String(optIdx) }))}
+                    className={`rounded-sm border px-3.5 py-2.5 text-left font-plex text-xs transition-colors ${
+                      selected
+                        ? 'border-electric bg-electric-dim font-semibold text-accent'
+                        : 'border-divider bg-paper-light text-ink hover:border-graphite-light'
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </main>
+  )
+}
+
 export default function PracticeTest() {
   const { user } = useAuth()
   const [stage, setStage] = useState<'select' | 'instructions' | 'test' | 'result'>('select')
@@ -3282,6 +3372,59 @@ export default function PracticeTest() {
         </main>
       )
     }
+    if (selectedTest.type === 'Grammar') {
+      const testSet = GRAMMAR_TESTS.find(g => g.id === selectedTest.id) || GRAMMAR_TESTS[0]
+      const correctCount = testSet.questions.filter(q => answers[q.id] === String(q.correctIndex)).length
+      const pct = Math.round((correctCount / testSet.questions.length) * 100)
+      return (
+        <main className="mx-auto max-w-4xl px-6 py-10">
+          <div className="border border-divider bg-surface p-8">
+            <div className="flex flex-col justify-between gap-6 border-b border-divider pb-7 md:flex-row md:items-end">
+              <div>
+                <div className="label-tag mb-2">Grammar Diagnostic Report</div>
+                <h1 className="font-plex text-2xl font-bold text-ink">{testSet.title}</h1>
+                <p className="mt-2 font-plex text-sm text-graphite-mid">Review your accuracy and official grammar explanations below.</p>
+              </div>
+              <div className="border-l-4 border-electric pl-5">
+                <div className="font-mono text-xs uppercase tracking-widest text-graphite-light">Score</div>
+                <div className="font-mono text-4xl font-bold text-accent">{correctCount} / {testSet.questions.length} ({pct}%)</div>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              {testSet.questions.map((q, idx) => {
+                const userChoice = answers[q.id] !== undefined && answers[q.id] !== '' ? Number(answers[q.id]) : null
+                const isCorrect = userChoice === q.correctIndex
+                return (
+                  <div key={q.id} className={`rounded-sm border p-4 ${isCorrect ? 'border-positive/40 bg-positive-soft/20' : 'border-danger/40 bg-danger-soft/20'}`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-plex text-sm font-semibold text-ink">
+                        <span className="font-mono text-xs text-accent mr-2">{String(idx + 1).padStart(2, '0')}</span>
+                        {q.prompt}
+                      </p>
+                      <span className={`font-mono text-xs font-bold uppercase shrink-0 ${isCorrect ? 'text-positive' : 'text-danger'}`}>
+                        {isCorrect ? 'Correct' : 'Incorrect'}
+                      </span>
+                    </div>
+                    <div className="mt-2 font-plex text-xs text-graphite-mid">
+                      Your answer: <strong className="text-ink">{userChoice !== null ? q.options[userChoice] : 'Not answered'}</strong>
+                      {!isCorrect && (
+                        <> · Correct answer: <strong className="text-positive">{q.options[q.correctIndex]}</strong></>
+                      )}
+                    </div>
+                    <p className="mt-2 font-plex text-xs leading-relaxed text-graphite">{q.explanation}</p>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-7 flex gap-3">
+              <button onClick={() => setStage('select')} className="rounded-sm bg-navy px-5 py-2.5 font-plex text-xs font-semibold text-white">Back to Practice Tests</button>
+            </div>
+          </div>
+        </main>
+      )
+    }
     if (selectedTest.type === 'Writing') {
       const taskNumbers: (1 | 2)[] = selectedTest.part === 1 || selectedTest.part === 2
         ? [selectedTest.part]
@@ -3709,6 +3852,59 @@ export default function PracticeTest() {
         />
       )
     }
+    if (selectedTest.type === 'Grammar') {
+      const testSet = GRAMMAR_TESTS.find(g => g.id === selectedTest.id) || GRAMMAR_TESTS[0]
+      const correctCount = testSet.questions.filter(q => answers[q.id] === String(q.correctIndex)).length
+      const pct = Math.round((correctCount / testSet.questions.length) * 100)
+      return (
+        <main className="mx-auto max-w-4xl px-6 py-10">
+          <div className="border border-divider bg-surface p-8">
+            <div className="flex flex-col justify-between gap-6 border-b border-divider pb-7 md:flex-row md:items-end">
+              <div>
+                <div className="label-tag mb-2">Grammar Diagnostic Report</div>
+                <h1 className="font-plex text-2xl font-bold text-ink">{testSet.title}</h1>
+                <p className="mt-2 font-plex text-sm text-graphite-mid">Review your accuracy and official grammar explanations below.</p>
+              </div>
+              <div className="border-l-4 border-electric pl-5">
+                <div className="font-mono text-xs uppercase tracking-widest text-graphite-light">Score</div>
+                <div className="font-mono text-4xl font-bold text-accent">{correctCount} / {testSet.questions.length} ({pct}%)</div>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              {testSet.questions.map((q, idx) => {
+                const userChoice = answers[q.id] !== undefined && answers[q.id] !== '' ? Number(answers[q.id]) : null
+                const isCorrect = userChoice === q.correctIndex
+                return (
+                  <div key={q.id} className={`rounded-sm border p-4 ${isCorrect ? 'border-positive/40 bg-positive-soft/20' : 'border-danger/40 bg-danger-soft/20'}`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-plex text-sm font-semibold text-ink">
+                        <span className="font-mono text-xs text-accent mr-2">{String(idx + 1).padStart(2, '0')}</span>
+                        {q.prompt}
+                      </p>
+                      <span className={`font-mono text-xs font-bold uppercase shrink-0 ${isCorrect ? 'text-positive' : 'text-danger'}`}>
+                        {isCorrect ? 'Correct' : 'Incorrect'}
+                      </span>
+                    </div>
+                    <div className="mt-2 font-plex text-xs text-graphite-mid">
+                      Your answer: <strong className="text-ink">{userChoice !== null ? q.options[userChoice] : 'Not answered'}</strong>
+                      {!isCorrect && (
+                        <> · Correct answer: <strong className="text-positive">{q.options[q.correctIndex]}</strong></>
+                      )}
+                    </div>
+                    <p className="mt-2 font-plex text-xs leading-relaxed text-graphite">{q.explanation}</p>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-7 flex gap-3">
+              <button onClick={() => setStage('select')} className="rounded-sm bg-navy px-5 py-2.5 font-plex text-xs font-semibold text-white">Back to Practice Tests</button>
+            </div>
+          </div>
+        </main>
+      )
+    }
     if (selectedTest.type === 'Writing') {
       return (
         <WritingExam
@@ -3753,6 +3949,17 @@ export default function PracticeTest() {
           part={selectedTest.part}
           selectedTestNumber={selectedTest.testNumber || 1}
           customPassages={activeCustomTest?.passages}
+          onFinish={() => goToStage('result')}
+        />
+      )
+    }
+    if (selectedTest.type === 'Grammar') {
+      return (
+        <GrammarExam
+          testId={selectedTest.id}
+          answers={answers}
+          setAnswers={setAnswers}
+          timeLeft={timeLeft}
           onFinish={() => goToStage('result')}
         />
       )
