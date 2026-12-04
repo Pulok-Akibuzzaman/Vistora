@@ -166,7 +166,7 @@ export default function Layout() {
                       </span>
                       <span className="hidden xl:block text-left">
                         <span className={`block text-[12px] font-semibold ${isDarkHeader ? 'text-white' : 'text-ink'}`}>{user?.name || 'My Account'}</span>
-                        <span className="block mono text-[12px] uppercase tracking-wider text-subtle">{user?.role || 'Student'} account</span>
+                        <span className={`block mono text-[12px] uppercase tracking-wider ${isDarkHeader ? 'text-white/75' : 'text-subtle'}`}>{user?.role || 'Student'} account</span>
                       </span>
                       <span className={`mono text-[12px] ${isDarkHeader ? 'text-slate-400' : 'text-subtle'}`}>⌄</span>
                     </button>
