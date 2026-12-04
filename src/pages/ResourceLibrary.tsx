@@ -20,6 +20,7 @@ const CATEGORIES = [
   'Vocabulary',
   'Grammar',
   'Sample Essays',
+  'Dictionary',
 ]
 
 const TYPE_COLORS: Record<string, string> = {
@@ -46,6 +47,33 @@ const TYPE_TEXT: Record<string, string> = {
 
 export default function ResourceLibrary() {
   const { user } = useAuth()
+  const [dictQuery, setDictQuery] = useState('')
+  const [dictLoading, setDictLoading] = useState(false)
+  const [dictError, setDictError] = useState('')
+  const [dictEntry, setDictEntry] = useState<any | null>(null)
+
+  const lookupWord = async (wordToSearch?: string) => {
+    const q = (wordToSearch ?? dictQuery).trim()
+    if (!q) return
+    setDictQuery(q)
+    setDictLoading(true)
+    setDictError('')
+    try {
+      const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`)
+      if (!res.ok) {
+        setDictEntry(null)
+        setDictError(`No definition found for "${q}". Check spelling or try another word.`)
+      } else {
+        const data = await res.json()
+        setDictEntry(Array.isArray(data) ? data[0] : null)
+      }
+    } catch {
+      setDictEntry(null)
+      setDictError('Unable to reach the dictionary service. Please check your connection.')
+    } finally {
+      setDictLoading(false)
+    }
+  }
   const [resources, setResources] = useState<ResourceItem[]>(STATIC_RESOURCES)
   const [selectedResource, setSelectedResource] = useState<ResourceItem | null>(null)
   const [cat, setCat] = useState('All')
@@ -247,7 +275,107 @@ export default function ResourceLibrary() {
         <span className="ml-auto mono text-[12px] text-subtle self-center">{filtered.length} resources shown</span>
       </div>
 
-      {/* Resource grid */}
+      {/* Dictionary or Resource grid */}
+      {cat === 'Dictionary' ? (
+        <section className="bg-surface border border-divider p-6 rounded">
+          <div className="max-w-3xl">
+            <div className="label-tag mb-1.5">OPEN WIKTIONARY · FREE &amp; UNLIMITED</div>
+            <h2 className="text-lg font-bold text-ink plex">IELTS Academic Dictionary</h2>
+            <p className="mt-1 text-xs text-graphite-mid">
+              Look up any English word for definitions, phonetics, audio pronunciation, examples, and synonyms. Powered by Free Dictionary API.
+            </p>
+
+            <form
+              onSubmit={e => {
+                e.preventDefault()
+                lookupWord()
+              }}
+              className="mt-4 flex gap-2"
+            >
+              <input
+                type="text"
+                value={dictQuery}
+                onChange={e => setDictQuery(e.target.value)}
+                placeholder="Type a word (e.g. ubiquitous, mitigate, paradigm)..."
+                className="flex-1 rounded-sm border border-divider bg-paper-light px-3.5 py-2.5 font-plex text-sm text-ink placeholder:text-subtle focus:border-electric focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={dictLoading || !dictQuery.trim()}
+                className="rounded-sm bg-navy px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white disabled:opacity-50"
+              >
+                {dictLoading ? 'Searching...' : 'Search'}
+              </button>
+            </form>
+
+            {dictError && (
+              <div className="mt-4 rounded-sm border border-danger/30 bg-danger-soft/20 p-3 text-xs text-danger">
+                {dictError}
+              </div>
+            )}
+
+            {dictEntry && (
+              <div className="mt-6 space-y-5 border-t border-divider pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-2xl font-bold text-ink plex">{dictEntry.word}</h3>
+                    {dictEntry.phonetic && (
+                      <span className="mono text-xs text-accent">{dictEntry.phonetic}</span>
+                    )}
+                  </div>
+                  {(() => {
+                    const audioSrc = dictEntry.phonetics?.find((p: any) => p.audio)?.audio
+                    return audioSrc ? (
+                      <button
+                        type="button"
+                        onClick={() => new Audio(audioSrc).play()}
+                        className="btn-outline px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
+                      >
+                        <Icon name="headphones" /> Pronounce
+                      </button>
+                    ) : null
+                  })()}
+                </div>
+
+                {Array.isArray(dictEntry.meanings) &&
+                  dictEntry.meanings.map((m: any, idx: number) => (
+                    <div key={`${m.partOfSpeech}-${idx}`} className="rounded-sm border border-divider bg-paper-light/60 p-4">
+                      <div className="mono text-xs font-bold uppercase tracking-wider text-accent mb-2">
+                        {m.partOfSpeech}
+                      </div>
+                      <ol className="list-decimal pl-5 space-y-2 text-sm text-ink font-plex">
+                        {(m.definitions || []).slice(0, 4).map((def: any, dIdx: number) => (
+                          <li key={dIdx}>
+                            <p>{def.definition}</p>
+                            {def.example && (
+                              <p className="mt-0.5 text-xs italic text-graphite-mid">“{def.example}”</p>
+                            )}
+                          </li>
+                        ))}
+                      </ol>
+                      {Array.isArray(m.synonyms) && m.synonyms.length > 0 && (
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-2 border-t border-divider">
+                          <span className="mono text-[11px] uppercase text-subtle mr-1">Synonyms:</span>
+                          {m.synonyms.slice(0, 8).map((syn: string) => (
+                            <button
+                              key={syn}
+                              type="button"
+                              onClick={() => lookupWord(syn)}
+                              className="rounded-sm border border-divider bg-surface px-2 py-0.5 text-xs text-ink hover:border-electric hover:text-accent"
+                            >
+                              {syn}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
+      <>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {filtered.map(r => (
           <div
@@ -356,6 +484,8 @@ export default function ResourceLibrary() {
                 : 'No resources found in this category'}
           </div>
         </div>
+      )}
+      </>
       )}
 
       {/* Guide Reader Modal */}
