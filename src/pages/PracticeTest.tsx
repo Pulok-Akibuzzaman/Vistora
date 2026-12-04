@@ -2728,7 +2728,10 @@ export default function PracticeTest() {
 
   const visibleTests = allTests.filter(test => {
     const matchesType = filter === 'All' || test.type === filter
-    const matchesBook = bookFilter === 'All' || (test.book ? `IELTS ${test.book}` === bookFilter : bookFilter === 'IELTS 18')
+    const matchesBook =
+      filter === 'Grammar' ||
+      bookFilter === 'All' ||
+      (test.book ? `IELTS ${test.book}` === bookFilter : bookFilter === 'IELTS 18')
     return matchesType && matchesBook
   })
   const answered = Object.keys(answers).filter(key => answers[Number(key)]?.trim()).length
@@ -4147,19 +4150,21 @@ export default function PracticeTest() {
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-graphite-light mr-1">Book:</span>
-        {BOOK_FILTERS.map(book => (
-          <button
-            key={book}
-            type="button"
-            onClick={() => setBookFilter(book)}
-            className={`rounded-sm border px-4 py-2 font-mono text-xs uppercase tracking-wide transition-colors ${bookFilter === book ? 'border-line-ink bg-navy text-white font-semibold' : 'border-divider bg-surface text-graphite-mid hover:border-graphite-light'}`}
-          >
-            {book}
-          </button>
-        ))}
-      </div>
+      {filter !== 'Grammar' && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-graphite-light mr-1">Book:</span>
+          {BOOK_FILTERS.map(book => (
+            <button
+              key={book}
+              type="button"
+              onClick={() => setBookFilter(book)}
+              className={`rounded-sm border px-4 py-2 font-mono text-xs uppercase tracking-wide transition-colors ${bookFilter === book ? 'border-line-ink bg-navy text-white font-semibold' : 'border-divider bg-surface text-graphite-mid hover:border-graphite-light'}`}
+            >
+              {book}
+            </button>
+          ))}
+        </div>
+      )}
 
       <section className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {visibleTests.map(test => {
