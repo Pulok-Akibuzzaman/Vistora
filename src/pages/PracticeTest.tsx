@@ -3853,56 +3853,14 @@ export default function PracticeTest() {
       )
     }
     if (selectedTest.type === 'Grammar') {
-      const testSet = GRAMMAR_TESTS.find(g => g.id === selectedTest.id) || GRAMMAR_TESTS[0]
-      const correctCount = testSet.questions.filter(q => answers[q.id] === String(q.correctIndex)).length
-      const pct = Math.round((correctCount / testSet.questions.length) * 100)
       return (
-        <main className="mx-auto max-w-4xl px-6 py-10">
-          <div className="border border-divider bg-surface p-8">
-            <div className="flex flex-col justify-between gap-6 border-b border-divider pb-7 md:flex-row md:items-end">
-              <div>
-                <div className="label-tag mb-2">Grammar Diagnostic Report</div>
-                <h1 className="font-plex text-2xl font-bold text-ink">{testSet.title}</h1>
-                <p className="mt-2 font-plex text-sm text-graphite-mid">Review your accuracy and official grammar explanations below.</p>
-              </div>
-              <div className="border-l-4 border-electric pl-5">
-                <div className="font-mono text-xs uppercase tracking-widest text-graphite-light">Score</div>
-                <div className="font-mono text-4xl font-bold text-accent">{correctCount} / {testSet.questions.length} ({pct}%)</div>
-              </div>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              {testSet.questions.map((q, idx) => {
-                const userChoice = answers[q.id] !== undefined && answers[q.id] !== '' ? Number(answers[q.id]) : null
-                const isCorrect = userChoice === q.correctIndex
-                return (
-                  <div key={q.id} className={`rounded-sm border p-4 ${isCorrect ? 'border-positive/40 bg-positive-soft/20' : 'border-danger/40 bg-danger-soft/20'}`}>
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="font-plex text-sm font-semibold text-ink">
-                        <span className="font-mono text-xs text-accent mr-2">{String(idx + 1).padStart(2, '0')}</span>
-                        {q.prompt}
-                      </p>
-                      <span className={`font-mono text-xs font-bold uppercase shrink-0 ${isCorrect ? 'text-positive' : 'text-danger'}`}>
-                        {isCorrect ? 'Correct' : 'Incorrect'}
-                      </span>
-                    </div>
-                    <div className="mt-2 font-plex text-xs text-graphite-mid">
-                      Your answer: <strong className="text-ink">{userChoice !== null ? q.options[userChoice] : 'Not answered'}</strong>
-                      {!isCorrect && (
-                        <> · Correct answer: <strong className="text-positive">{q.options[q.correctIndex]}</strong></>
-                      )}
-                    </div>
-                    <p className="mt-2 font-plex text-xs leading-relaxed text-graphite">{q.explanation}</p>
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="mt-7 flex gap-3">
-              <button onClick={() => setStage('select')} className="rounded-sm bg-navy px-5 py-2.5 font-plex text-xs font-semibold text-white">Back to Practice Tests</button>
-            </div>
-          </div>
-        </main>
+        <GrammarExam
+          testId={selectedTest.id}
+          answers={answers}
+          setAnswers={setAnswers}
+          timeLeft={timeLeft}
+          onFinish={() => goToStage('result')}
+        />
       )
     }
     if (selectedTest.type === 'Writing') {
