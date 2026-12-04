@@ -45,6 +45,32 @@ const TYPE_TEXT: Record<string, string> = {
   'Official Book': '#1D4ED8',
 }
 
+const OFFICIAL_CAMBRIDGE_BOOKS: ResourceItem[] = [18, 19, 20, 21].map((num, idx) => ({
+  id: 200 + num,
+  title: `Cambridge IELTS ${num} Academic (Official Past Papers & Audio)`,
+  category: 'Official Books',
+  type: 'Official Book',
+  difficulty: 'Official Test',
+  pages: 144,
+  rating: 5.0,
+  reads: 12000 + idx * 1500,
+  tag: 'CAMBRIDGE OFFICIAL',
+  desc: `Official Cambridge IELTS ${num} Academic preparation book with 4 complete practice tests, authentic audio, and answer keys.`,
+  externalUrl: OFFICIAL_EXTERNAL_LINKS.CAMBRIDGE_PREP,
+  sourceOrg: 'Cambridge University Press & Assessment',
+  keyTakeaways: [
+    'Contains 4 complete authentic Academic practice examination papers from Cambridge.',
+    'Includes official audioscripts, reading passages, and full answer keys with examiner commentary.',
+    'Available directly via Cambridge University Press & Assessment.',
+  ],
+  sections: [
+    {
+      heading: 'Official Cambridge Resource',
+      body: `Access official sample materials, purchasing options, and Cambridge English IELTS preparation guides for IELTS ${num} Academic on the official Cambridge website.`,
+    },
+  ],
+}))
+
 export default function ResourceLibrary() {
   const { user } = useAuth()
   const [dictQuery, setDictQuery] = useState('')
@@ -74,7 +100,7 @@ export default function ResourceLibrary() {
       setDictLoading(false)
     }
   }
-  const [resources, setResources] = useState<ResourceItem[]>(STATIC_RESOURCES)
+  const [resources, setResources] = useState<ResourceItem[]>([...OFFICIAL_CAMBRIDGE_BOOKS, ...STATIC_RESOURCES])
   const [selectedResource, setSelectedResource] = useState<ResourceItem | null>(null)
   const [cat, setCat] = useState('All')
   const [difficulty, setDifficulty] = useState('All')
