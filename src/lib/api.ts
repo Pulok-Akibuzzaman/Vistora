@@ -1288,7 +1288,7 @@ export async function evaluateEssayApi(task: '1' | '2', prompt: string, essay: s
   // 2. Direct Puku.sh AI examiner (puku-ai-2.8)
   try {
     const aiResult = await evaluateWritingWithPuku(task, prompt, essay)
-    if (aiResult && aiResult.band) {
+    if (aiResult && typeof aiResult.band === 'number') {
       return { ...aiResult, source: 'AI' }
     }
   } catch (err: any) {

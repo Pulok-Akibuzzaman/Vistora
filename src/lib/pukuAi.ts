@@ -281,19 +281,25 @@ export async function evaluateWritingWithPuku(
 ): Promise<any | null> {
   const minWords = task === '1' ? 150 : 250
   const systemPrompt = `You are a certified senior British Council / IDP IELTS Writing Examiner.
-Evaluate the candidate's IELTS essay strictly according to official IELTS band descriptors across 4 criteria:
+Evaluate the candidate's IELTS essay strictly and genuinely according to official IELTS band descriptors across 4 criteria:
 1. Task Achievement / Task Response (TA)
 2. Coherence and Cohesion (CC)
 3. Lexical Resource (LR)
 4. Grammatical Range and Accuracy (GRA)
 
-Respond strictly in valid JSON with scores from 0.0 to 9.0 (in increments of 0.5):
+CRITICAL SCORING RULES:
+- Never inflate scores or default to 6.5. Score strictly based on the actual text provided.
+- If the response is gibberish, random characters, keyboard mashing, meaningless text, or completely unassessable, you MUST score 0.0 for all four criteria and overallBand.
+- If the response is only a few words, copied from the prompt, or completely off-topic/incoherent, score between 1.0 and 3.0.
+- Use the full 0.0 to 9.0 scale in 0.5 increments.
+
+Respond strictly in valid JSON matching this schema:
 {
-  "overallBand": 7.0,
-  "taBand": 7.0,
-  "ccBand": 7.0,
-  "lrBand": 7.0,
-  "graBand": 7.0,
+  "overallBand": <number 0.0-9.0>,
+  "taBand": <number 0.0-9.0>,
+  "ccBand": <number 0.0-9.0>,
+  "lrBand": <number 0.0-9.0>,
+  "graBand": <number 0.0-9.0>,
   "taFeedback": "Detailed analysis of task response...",
   "ccFeedback": "Detailed analysis of coherence and cohesion...",
   "lrFeedback": "Detailed analysis of vocabulary...",
@@ -305,8 +311,8 @@ Respond strictly in valid JSON with scores from 0.0 to 9.0 (in increments of 0.5
   "vocabSuggestions": [
     { "word": "used word", "level": "C1", "suggestion": "advanced synonym", "note": "academic enhancement" }
   ],
-  "strengths": ["Clear viewpoint", "Logical progression"],
-  "improvements": ["Use more varied transitional phrases", "Expand concrete evidence"]
+  "strengths": ["..."],
+  "improvements": ["..."]
 }`
 
   const userPrompt = `TASK: IELTS Writing Task ${task} (Target min: ${minWords} words)
@@ -315,13 +321,13 @@ TOPIC / PROMPT: ${topic || 'General Academic Topic'}
 CANDIDATE ESSAY:
 ${essay}
 
-Please evaluate this essay according to official IELTS criteria and return ONLY valid JSON matching this schema:
+Evaluate this essay strictly and genuinely according to official IELTS criteria (0.0 for gibberish/meaningless text) and return ONLY valid JSON matching this schema:
 {
-  "overallBand": 6.5,
-  "taBand": 6.5,
-  "ccBand": 6.5,
-  "lrBand": 6.5,
-  "graBand": 6.5,
+  "overallBand": <number 0.0-9.0>,
+  "taBand": <number 0.0-9.0>,
+  "ccBand": <number 0.0-9.0>,
+  "lrBand": <number 0.0-9.0>,
+  "graBand": <number 0.0-9.0>,
   "taFeedback": "...",
   "ccFeedback": "...",
   "lrFeedback": "...",
@@ -338,46 +344,51 @@ Please evaluate this essay according to official IELTS criteria and return ONLY 
     const parsed = extractJson(rawResult)
     if (!parsed) return null
 
+    const toBand = (val: unknown): number | undefined => {
+      const n = typeof val === 'number' ? val : typeof val === 'string' && val.trim() !== '' ? Number(val) : NaN
+      return Number.isFinite(n) ? Math.max(0, Math.min(9.0, Math.round(n * 2) / 2)) : undefined
+    }
+
     const rawBand =
-      parsed.overallBand ||
-      parsed.band ||
-      (parsed.score?.overall
+      toBand(parsed.overallBand) ??
+      toBand(parsed.band) ??
+      (typeof parsed.score?.overall === 'number'
         ? Math.min(9.0, Math.round(((parsed.score.overall / (parsed.score.scale || 10)) * 9) * 2) / 2)
         : undefined)
 
     const rawTa =
-      parsed.taBand ||
-      parsed.criteria?.taskAchievement?.band ||
-      (parsed.score?.development
+      toBand(parsed.taBand) ??
+      toBand(parsed.criteria?.taskAchievement?.band) ??
+      (typeof parsed.score?.development === 'number'
         ? Math.min(9.0, Math.round(((parsed.score.development / (parsed.score.scale || 10)) * 9) * 2) / 2)
-        : rawBand || 6.5)
+        : rawBand)
 
     const rawCc =
-      parsed.ccBand ||
-      parsed.criteria?.coherenceCohesion?.band ||
-      (parsed.score?.organization
+      toBand(parsed.ccBand) ??
+      toBand(parsed.criteria?.coherenceCohesion?.band) ??
+      (typeof parsed.score?.organization === 'number'
         ? Math.min(9.0, Math.round(((parsed.score.organization / (parsed.score.scale || 10)) * 9) * 2) / 2)
-        : rawBand || 6.5)
+        : rawBand)
 
     const rawLr =
-      parsed.lrBand ||
-      parsed.criteria?.lexicalResource?.band ||
-      (parsed.score?.clarity
+      toBand(parsed.lrBand) ??
+      toBand(parsed.criteria?.lexicalResource?.band) ??
+      (typeof parsed.score?.clarity === 'number'
         ? Math.min(9.0, Math.round(((parsed.score.clarity / (parsed.score.scale || 10)) * 9) * 2) / 2)
-        : rawBand || 6.5)
+        : rawBand)
 
     const rawGra =
-      parsed.graBand ||
-      parsed.criteria?.grammaticalAccuracy?.band ||
-      (parsed.score?.evidenceAndSupport
+      toBand(parsed.graBand) ??
+      toBand(parsed.criteria?.grammaticalAccuracy?.band) ??
+      (typeof parsed.score?.evidenceAndSupport === 'number'
         ? Math.min(9.0, Math.round(((parsed.score.evidenceAndSupport / (parsed.score.scale || 10)) * 9) * 2) / 2)
-        : rawBand || 6.5)
+        : rawBand)
 
-    const ta = rawTa || 6.5
-    const cc = rawCc || 6.5
-    const lr = rawLr || 6.5
-    const gra = rawGra || 6.5
-    const band = rawBand || Math.round(((ta + cc + lr + gra) / 4) * 2) / 2
+    const ta = rawTa ?? 0
+    const cc = rawCc ?? 0
+    const lr = rawLr ?? 0
+    const gra = rawGra ?? 0
+    const band = rawBand ?? Math.round(((ta + cc + lr + gra) / 4) * 2) / 2
 
     const words = essay.trim().split(/\s+/).filter(Boolean)
     const paragraphs = essay.split(/\n\s*\n/).filter(p => p.trim().length > 0)
