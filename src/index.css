@@ -856,6 +856,10 @@ textarea::placeholder {
    website navigation, footers, sidebars, or application chrome.
    ========================================================================== */
 @media print {
+  @page {
+    margin: 0mm;
+  }
+
   nav,
   header,
   footer,
