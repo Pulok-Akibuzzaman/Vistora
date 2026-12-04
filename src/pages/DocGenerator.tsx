@@ -355,7 +355,7 @@ function formatDocumentToHtml(rawContent: string, docTitle: string, docType: Doc
   <style>
     @page {
       size: A4 portrait;
-      margin: 20mm 18mm 20mm 18mm;
+      margin: 0mm;
     }
     *, *::before, *::after {
       box-sizing: border-box;
@@ -375,6 +375,7 @@ function formatDocumentToHtml(rawContent: string, docTitle: string, docType: Doc
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
+      padding: 20mm 18mm 20mm 18mm;
     }
     .doc-main-header {
       text-align: center;
