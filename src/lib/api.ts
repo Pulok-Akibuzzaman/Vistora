@@ -851,6 +851,42 @@ export async function fetchDashboardStats(email?: string, targetBand?: number): 
         status: typeof r.overallBand === 'number' ? 'Completed' : 'Pending',
       }))
 
+      // Compute dynamic weekly study minutes (Mon-Sun) from this user's Supabase/local results
+      const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+      const weeklyMinsMap = new Map<string, number>(dayNames.map(d => [d, 0]))
+      const now = new Date()
+      const dayOfWeek = (now.getDay() + 6) % 7 // Mon=0 .. Sun=6
+      const weekStart = new Date(now)
+      weekStart.setHours(0, 0, 0, 0)
+      weekStart.setDate(now.getDate() - dayOfWeek)
+
+      const activeDayKeys = new Set<string>()
+      for (const r of results) {
+        const dt = new Date(r.completedAt)
+        if (Number.isNaN(dt.getTime())) continue
+        activeDayKeys.add(dt.toISOString().slice(0, 10))
+        if (dt >= weekStart) {
+          const idx = (dt.getDay() + 6) % 7
+          const key = dayNames[idx]
+          const mins = r.durationSeconds && r.durationSeconds > 0 ? Math.max(1, Math.round(r.durationSeconds / 60)) : 15
+          weeklyMinsMap.set(key, (weeklyMinsMap.get(key) || 0) + mins)
+        }
+      }
+
+      const weeklyProgress = dayNames.map(day => ({ day, mins: weeklyMinsMap.get(day) || 0 }))
+
+      // Compute consecutive day streak from activeDayKeys
+      let streakDays = 0
+      const cursor = new Date(now)
+      cursor.setHours(0, 0, 0, 0)
+      if (!activeDayKeys.has(cursor.toISOString().slice(0, 10))) {
+        cursor.setDate(cursor.getDate() - 1)
+      }
+      while (activeDayKeys.has(cursor.toISOString().slice(0, 10))) {
+        streakDays++
+        cursor.setDate(cursor.getDate() - 1)
+      }
+
       return {
         skillScores,
         recentActivities,
@@ -858,10 +894,11 @@ export async function fetchDashboardStats(email?: string, targetBand?: number): 
         targetBand: skillTarget,
         targetExamDate: '2026-11-15',
         daysUntilExam: 15,
-        totalHoursStudied: Math.round(results.length * 1.8),
-        weeklyStudyHours: 8.5,
+        totalHoursStudied: Math.round((weeklyProgress.reduce((s, d) => s + d.mins, 0) / 60) * 10) / 10,
+        weeklyStudyHours: Math.round((weeklyProgress.reduce((s, d) => s + d.mins, 0) / 60) * 10) / 10,
         weeklyGoalHours: 12,
-        streakDays: Math.min(14, results.length + 3),
+        streakDays,
+        weeklyProgress,
         readinessScore: Math.min(95, Math.round((avgBand / 9.0) * 100)),
         skillBreakdown,
         scoreHistory: scored.slice(0, 6).reverse().map((r, i) => ({
